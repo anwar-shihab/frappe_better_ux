@@ -1,0 +1,214 @@
+/* {{prefix}} controls: starter stylesheet for buttons, pills, rows, banners, stepper and key-value tables.
+   Spec: references/controls-spec.md. Lint it with scripts/ui_lint.js (--prefix {{prefix}}).
+   Replace {{prefix}} first (see templates/placeholders.md), then load this file AFTER the app's base css.
+   Built only on Frappe v16 desk variables; each var() has a v15-safe fallback.
+   Logical properties only, so RTL mirrors with dir=rtl. Dark mode flips through Frappe's [data-theme=dark] vars.
+   Keep ONE copy of this file: other pages and mocks load it by path, they never copy it. */
+
+.{{prefix}}-root, .{{prefix}}-controls {
+  /* sizes: one default (md). sm only inside compact tables and the sidebar. */
+  --uc-h: 32px;          --uc-h-sm: 28px;
+  --uc-px: 12px;         --uc-px-sm: 10px;
+  --uc-fs: 14px;         --uc-fs-sm: 13px;  --uc-lh: 20px;
+  --uc-fw: var(--font-weight-medium, 500);
+  --uc-r: var(--radius, 8px);           /* NOT --radius-md: that is 10px in v16 */
+  --uc-gap: 8px;                        /* between controls in a group */
+  --uc-ico: 16px;  --uc-ico-gap: 6px;
+  --uc-min-w: 64px;
+  /* colour: neutral controls, accent only for tertiary and focus */
+  --uc-primary-bg: var(--btn-primary, var(--ink-gray-9, #171717));
+  --uc-primary-fg: var(--surface-base, var(--card-bg, #fff));
+  --uc-secondary-bg: var(--surface-base, var(--card-bg, #fff));
+  --uc-secondary-line: var(--outline-gray-3, var(--border-color, #c7c7c7));
+  --uc-ink: var(--ink-gray-8, var(--text-color, #171717));
+  --uc-ink-2: var(--ink-gray-7, var(--text-color, #383838));
+  --uc-muted: var(--ink-gray-6, var(--text-muted, #525252));   /* 7.8:1 light, 6.3:1 dark. --ink-gray-5 is 4.17:1: never for text */
+  --uc-link: var(--ink-blue-link, var(--ink-blue-7, #1c6ec4));
+  --uc-hover: var(--surface-gray-2, var(--bg-light-gray, #f3f3f3));
+  --uc-press: var(--surface-gray-3, var(--bg-gray, #ededed));
+  --uc-danger-bg: var(--red-600, #ce2c2c);
+  --uc-danger-ink: var(--ink-red-7, var(--text-on-red, #b41d1d));
+  --uc-focus: 2px solid var(--ink-blue-link, var(--primary, #1c6ec4)); /* Frappe --focus-outline-default is #c9c9c9 = 1.6:1, fails */
+  --uc-disabled-bg: var(--surface-gray-2, #f3f3f3);
+  --uc-disabled-ink: var(--ink-gray-5, #7c7c7c);
+  /* status tones (status only, never decoration) */
+  --uc-ok: var(--ink-green-7, #14804d);   --uc-ok-bg: var(--surface-green-2, #e4faeb);
+  --uc-warn: var(--ink-amber-9, #91400d); --uc-warn-bg: var(--surface-amber-2, #fff4d3);
+  --uc-bad: var(--ink-red-8, #941f1f);    --uc-bad-bg: var(--surface-red-2, #ffe7e7);
+  --uc-info: var(--ink-blue-8, #074783);  --uc-info-bg: var(--surface-blue-2, #e6f4ff);
+  --uc-neutral: var(--ink-gray-7, #383838); --uc-neutral-bg: var(--surface-gray-2, #f3f3f3);
+  /* rows */
+  --uc-row-h: 56px; --uc-row-h-sm: 40px;
+  --uc-lane-icon: 20px; --uc-lane-meta: 112px; --uc-lane-action: 144px; --uc-lane-menu: 32px;
+  --uc-line: var(--outline-gray-1, var(--border-color, #ededed));
+}
+
+/* ---------- 1 Button: one box model for every variant ---------- */
+.{{prefix}}-btn {
+  position: relative;
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--uc-ico-gap);
+  block-size: var(--uc-h); min-inline-size: var(--uc-min-w); padding-inline: var(--uc-px);
+  border: 1px solid transparent; border-radius: var(--uc-r);
+  font: inherit; font-size: var(--uc-fs); line-height: var(--uc-lh); font-weight: var(--uc-fw);
+  white-space: nowrap; text-decoration: none; cursor: pointer; flex-shrink: 0;
+  background: transparent; color: var(--uc-ink);
+  transition: background-color .12s, border-color .12s, color .12s;
+}
+.{{prefix}}-btn > svg, .{{prefix}}-btn > .{{prefix}}-ico { inline-size: var(--uc-ico); block-size: var(--uc-ico); flex: 0 0 var(--uc-ico); stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round }
+.{{prefix}}-btn:focus-visible { outline: var(--uc-focus); outline-offset: 2px }
+.{{prefix}}-btn:hover { text-decoration: none }
+
+.{{prefix}}-btn--primary   { background: var(--uc-primary-bg); color: var(--uc-primary-fg) }
+.{{prefix}}-btn--primary:hover  { background: color-mix(in srgb, var(--uc-primary-bg) 86%, var(--uc-primary-fg)) }
+.{{prefix}}-btn--secondary { background: var(--uc-secondary-bg); border-color: var(--uc-secondary-line); color: var(--uc-ink) }
+.{{prefix}}-btn--secondary:hover { background: var(--uc-hover) }
+.{{prefix}}-btn--tertiary  { color: var(--uc-link) }               /* same box as the others: rows and toolbars keep one lane */
+.{{prefix}}-btn--tertiary:hover { background: var(--uc-hover) }
+.{{prefix}}-btn--danger    { background: var(--uc-danger-bg); color: #fff }     /* confirm dialogs only; white text on red */
+.{{prefix}}-btn--danger-tertiary { color: var(--uc-danger-ink) }               /* menus and dialog alt only */
+.{{prefix}}-btn--danger-tertiary:hover { background: var(--uc-bad-bg) }
+.{{prefix}}-btn--icon      { inline-size: var(--uc-h); min-inline-size: var(--uc-h); padding: 0; color: var(--uc-ink-2) } /* needs aria-label + title */
+.{{prefix}}-btn--icon:hover { background: var(--uc-hover); color: var(--uc-ink) }
+.{{prefix}}-btn--secondary:active, .{{prefix}}-btn--tertiary:active, .{{prefix}}-btn--icon:active { background: var(--uc-press) }
+
+/* sm: compact tables and sidebar only. Hit area stays 32px through ::before. */
+.{{prefix}}-btn--sm { block-size: var(--uc-h-sm); padding-inline: var(--uc-px-sm); font-size: var(--uc-fs-sm) }
+.{{prefix}}-btn--sm.{{prefix}}-btn--icon { inline-size: var(--uc-h-sm); min-inline-size: var(--uc-h-sm) }
+.{{prefix}}-btn--sm::before { content: ""; position: absolute; inset: -2px }
+
+/* disabled: grey fill means disabled and nothing else (secondaries are never grey-filled) */
+.{{prefix}}-btn[disabled], .{{prefix}}-btn[aria-disabled=true] {
+  background: var(--uc-disabled-bg); border-color: transparent; color: var(--uc-disabled-ink); cursor: not-allowed }
+.{{prefix}}-btn--tertiary[disabled], .{{prefix}}-btn--tertiary[aria-disabled=true], .{{prefix}}-btn--icon[aria-disabled=true] { background: transparent }
+
+/* loading: width does not change, label hidden, spinner in the centre */
+.{{prefix}}-btn[aria-busy=true] { color: transparent !important; pointer-events: none }
+.{{prefix}}-btn[aria-busy=true]::after {
+  content: ""; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; inline-size: 14px; block-size: 14px; margin: -7px;
+  border-radius: 50%; border: 2px solid currentColor; border-color: var(--uc-muted) transparent var(--uc-muted) var(--uc-muted);
+  animation: uc-spin .7s linear infinite }
+.{{prefix}}-btn--primary[aria-busy=true]::after { border-color: var(--uc-primary-fg) transparent var(--uc-primary-fg) var(--uc-primary-fg) }
+@keyframes uc-spin { to { transform: rotate(360deg) } }
+@media (prefers-reduced-motion: reduce) { .{{prefix}}-btn[aria-busy=true]::after { animation-duration: 2s } .{{prefix}}-btn { transition: none } }
+
+/* ---------- 2 Action groups ---------- */
+.{{prefix}}-actions { display: flex; align-items: center; gap: var(--uc-gap); flex-wrap: nowrap }
+.{{prefix}}-actions--end { justify-content: flex-end; margin-inline-start: auto }
+/* tight containers: the PARENT is the size container; buttons stack full width, never wrap text */
+.{{prefix}}-fit { container-type: inline-size; min-inline-size: 0 }
+@container (max-width: 340px) {
+  .{{prefix}}-fit > .{{prefix}}-actions { flex-direction: column; align-items: stretch }
+  .{{prefix}}-fit > .{{prefix}}-actions > .{{prefix}}-btn { inline-size: 100% }
+}
+
+/* page header: [title + status pill] ... [tertiary][secondary][kebab][primary]; logical order mirrors in RTL */
+.{{prefix}}-pagehead { display: flex; align-items: center; gap: 12px; min-block-size: 56px; padding-block: 12px }
+.{{prefix}}-pagehead__title { display: flex; flex-direction: column; min-inline-size: 0 }
+.{{prefix}}-pagehead__crumb { font-size: 13px; line-height: 18px; color: var(--uc-muted) }
+.{{prefix}}-pagehead__h { margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; color: var(--ink-gray-9, inherit); display: flex; align-items: center; gap: 8px }
+
+/* ---------- 3 Count pill (actionable counts) ---------- */
+.{{prefix}}-count {
+  display: inline-flex; align-items: center; justify-content: center; block-size: 18px; min-inline-size: 18px; padding-inline: 6px;
+  border-radius: 999px; background: var(--uc-neutral-bg); color: var(--uc-neutral);
+  font-size: 12px; line-height: 16px; font-weight: 500; font-variant-numeric: tabular-nums; unicode-bidi: isolate; white-space: nowrap }
+.{{prefix}}-count--alert { background: var(--uc-bad-bg); color: var(--uc-bad) }   /* blockers only; max 1 visible in nav */
+
+/* ---------- 4 Status pill (state words, never clickable) ---------- */
+.{{prefix}}-status {
+  display: inline-flex; align-items: center; gap: 6px; block-size: 20px; padding-inline: 8px; border-radius: 999px;
+  font-size: 12px; line-height: 16px; font-weight: 500; white-space: nowrap; background: var(--uc-neutral-bg); color: var(--uc-neutral) }
+.{{prefix}}-status::before { content: ""; inline-size: 6px; block-size: 6px; border-radius: 50%; background: currentColor; flex-shrink: 0 }
+.{{prefix}}-status[data-tone=ok]   { background: var(--uc-ok-bg);   color: var(--uc-ok) }
+.{{prefix}}-status[data-tone=warn] { background: var(--uc-warn-bg); color: var(--uc-warn) }
+.{{prefix}}-status[data-tone=bad]  { background: var(--uc-bad-bg);  color: var(--uc-bad) }
+.{{prefix}}-status[data-tone=info] { background: var(--uc-info-bg); color: var(--uc-info) }
+
+/* ---------- 5 Progress (amount done; always neutral) ---------- */
+.{{prefix}}-progress { display: block; block-size: 4px; border-radius: 999px; background: var(--surface-gray-3, #ededed); overflow: hidden }
+.{{prefix}}-progress > i { display: block; block-size: 100%; inline-size: var(--v, 0%); background: var(--ink-gray-9, #171717); border-radius: inherit }
+
+/* ---------- 6 List rows: fixed lanes, fixed heights ---------- */
+.{{prefix}}-list { margin: 0; padding: 0; list-style: none }
+.{{prefix}}-list--boxed { border: 1px solid var(--uc-line); border-radius: var(--uc-r) }
+.{{prefix}}-lrow {
+  display: grid; align-items: center; column-gap: 12px; min-block-size: var(--uc-row-h); padding-inline: 16px;
+  grid-template-columns: var(--uc-lane-icon) minmax(0, 1fr) var(--uc-lane-action) var(--uc-lane-menu);
+  grid-template-areas: "icon text action menu" }
+.{{prefix}}-lrow--meta { grid-template-columns: var(--uc-lane-icon) minmax(0, 1fr) var(--uc-lane-meta) var(--uc-lane-action) var(--uc-lane-menu); grid-template-areas: "icon text meta action menu" }
+.{{prefix}}-list--sm .{{prefix}}-lrow { min-block-size: var(--uc-row-h-sm) }
+.{{prefix}}-list--sm .{{prefix}}-lrow__detail { display: none }
+.{{prefix}}-lrow + .{{prefix}}-lrow { border-block-start: 1px solid var(--uc-line) }
+.{{prefix}}-lrow__icon { grid-area: icon; inline-size: 20px; block-size: 20px; display: grid; place-items: center; color: var(--uc-muted) }
+.{{prefix}}-lrow__icon svg, .{{prefix}}-banner__icon svg, .{{prefix}}-step__mark svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round }
+.{{prefix}}-lrow__icon svg { inline-size: 16px; block-size: 16px }
+.{{prefix}}-lrow__text { grid-area: text; min-inline-size: 0; padding-block: 8px }
+.{{prefix}}-lrow__title, .{{prefix}}-lrow__detail { display: block }
+.{{prefix}}-lrow__title { font-size: 14px; line-height: 20px; font-weight: 500; color: var(--ink-gray-9, inherit); overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.{{prefix}}-lrow__detail { font-size: 13px; line-height: 18px; color: var(--uc-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.{{prefix}}-lrow__meta { grid-area: meta; text-align: end; font-variant-numeric: tabular-nums; unicode-bidi: isolate; white-space: nowrap; color: var(--uc-ink) }
+.{{prefix}}-lrow__action { grid-area: action; display: flex; justify-content: flex-end }
+.{{prefix}}-lrow__menu { grid-area: menu; display: flex; justify-content: flex-end }
+.{{prefix}}-lrow__menu .{{prefix}}-btn { opacity: 0 }
+.{{prefix}}-lrow:hover .{{prefix}}-lrow__menu .{{prefix}}-btn, .{{prefix}}-lrow:focus-within .{{prefix}}-lrow__menu .{{prefix}}-btn, .{{prefix}}-lrow__menu .{{prefix}}-btn[aria-expanded=true] { opacity: 1 }
+@media (hover: none) { .{{prefix}}-lrow__menu .{{prefix}}-btn { opacity: 1 } }
+/* state icons: four glyphs, one size; done rows keep normal text contrast */
+.{{prefix}}-lrow[data-state=done]    .{{prefix}}-lrow__icon { color: var(--uc-ok) }
+.{{prefix}}-lrow[data-state=blocked] .{{prefix}}-lrow__icon { color: var(--uc-bad) }
+.{{prefix}}-lrow[data-state=warn]    .{{prefix}}-lrow__icon { color: var(--uc-warn) }
+.{{prefix}}-lrow[data-state=info]    .{{prefix}}-lrow__icon { color: var(--uc-info) }
+.{{prefix}}-lrow[data-state=todo]    .{{prefix}}-lrow__icon { color: var(--ink-gray-5, #7c7c7c) } /* 4.17:1 >= 3:1 for a graphic */
+
+/* ---------- 7 Banner (callout) ---------- */
+.{{prefix}}-banner { display: grid; grid-template-columns: 16px minmax(0, 1fr); column-gap: 12px; row-gap: 12px; padding: 12px 16px; border-radius: var(--uc-r);
+  background: var(--uc-tone-bg, var(--uc-info-bg)); color: var(--uc-ink) }
+.{{prefix}}-banner[data-tone=warn] { --uc-tone-bg: var(--uc-warn-bg); --uc-tone-ink: var(--uc-warn) }
+.{{prefix}}-banner[data-tone=bad]  { --uc-tone-bg: var(--uc-bad-bg);  --uc-tone-ink: var(--uc-bad) }
+.{{prefix}}-banner[data-tone=ok]   { --uc-tone-bg: var(--uc-ok-bg);   --uc-tone-ink: var(--uc-ok) }
+.{{prefix}}-banner[data-tone=info] { --uc-tone-bg: var(--uc-info-bg); --uc-tone-ink: var(--uc-info) }
+.{{prefix}}-banner__icon { color: var(--uc-tone-ink, var(--uc-info)); padding-block-start: 2px }
+.{{prefix}}-banner__icon svg { inline-size: 16px; block-size: 16px; display: block }
+.{{prefix}}-banner__title { font-weight: 600; font-size: 14px; line-height: 20px; color: var(--ink-gray-9, inherit) }
+.{{prefix}}-banner__text { font-size: 14px; line-height: 20px; color: var(--uc-ink-2) }
+.{{prefix}}-banner__foot { grid-column: 2 }
+/* on a tinted banner the tertiary takes the banner's tone ink (blue on blue-900 fails in dark) and hover darkens the tint */
+.{{prefix}}-banner .{{prefix}}-btn--tertiary { color: var(--uc-tone-ink, var(--uc-info)); text-decoration: underline; text-underline-offset: 3px }
+.{{prefix}}-banner .{{prefix}}-btn--tertiary:hover { background: color-mix(in srgb, var(--uc-ink) 8%, transparent) }
+
+/* ---------- 8 Stepper ---------- */
+.{{prefix}}-stepper { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; margin: 0; padding: 0; list-style: none }
+.{{prefix}}-step { display: flex; align-items: center; gap: 8px; padding-block-start: 10px; border-block-start: 2px solid var(--surface-gray-3, #ededed);
+  font-size: 14px; line-height: 20px; color: var(--uc-muted); white-space: nowrap; min-inline-size: 0 }
+.{{prefix}}-step__mark { inline-size: 20px; block-size: 20px; flex: 0 0 20px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 600;
+  border: 1px solid var(--outline-gray-3, #c7c7c7); color: var(--uc-muted); font-variant-numeric: tabular-nums }
+.{{prefix}}-step__mark svg { inline-size: 14px; block-size: 14px }
+.{{prefix}}-step__label { overflow: hidden; text-overflow: ellipsis }
+.{{prefix}}-step[data-state=done] { border-color: var(--uc-ok); color: var(--uc-ink-2) }
+.{{prefix}}-step[data-state=done] .{{prefix}}-step__mark { border-color: transparent; background: var(--uc-ok-bg); color: var(--uc-ok) }
+.{{prefix}}-step[aria-current=step] { border-color: var(--ink-gray-9, #171717); color: var(--ink-gray-9, inherit); font-weight: 600 }
+.{{prefix}}-step[aria-current=step] .{{prefix}}-step__mark { border-color: transparent; background: var(--ink-gray-9, #171717); color: var(--surface-base, #fff) } /* flips in dark */
+@container (max-width: 560px) { .{{prefix}}-step:not([aria-current=step]) .{{prefix}}-step__label { display: none } }
+
+/* ---------- 9 Key-value table ---------- */
+.{{prefix}}-kvt { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto }
+.{{prefix}}-kvt > dt, .{{prefix}}-kvt > dd { margin: 0; min-block-size: 40px; display: flex; align-items: center; border-block-start: 1px solid var(--uc-line); font-size: 14px; line-height: 20px }
+.{{prefix}}-kvt > dt:first-of-type, .{{prefix}}-kvt > dt:first-of-type + dd { border-block-start: 0 }
+.{{prefix}}-kvt > dt { color: var(--uc-muted); font-weight: 400; padding-inline-end: 16px }
+.{{prefix}}-kvt > dd { justify-content: flex-end; text-align: end; color: var(--ink-gray-9, inherit); font-variant-numeric: tabular-nums; unicode-bidi: isolate; white-space: nowrap }
+.{{prefix}}-kvt > .is-total, .{{prefix}}-kvt > .is-total + dd { font-weight: 600; color: var(--ink-gray-9, inherit); border-block-start: 1px solid var(--outline-gray-3, #c7c7c7) }
+.{{prefix}}-kvt__unit { font-size: 13px; color: var(--uc-muted); text-align: end; padding-block-end: 4px; grid-column: 1 / -1 }
+.{{prefix}}-kvt--sm > dt, .{{prefix}}-kvt--sm > dd { min-block-size: 32px; font-size: 13px }
+
+/* ---------- 10 Text helpers and links ---------- */
+.{{prefix}}-caption { font-size: 13px; line-height: 18px; color: var(--uc-muted) }  /* minimum helper text: 13px, 7.8:1 */
+.{{prefix}}-link { color: var(--uc-link); font-weight: 500; text-decoration: none; border-radius: 4px }
+.{{prefix}}-link:hover { text-decoration: underline; text-underline-offset: 3px }
+.{{prefix}}-link:focus-visible { outline: var(--uc-focus); outline-offset: 2px }
+.{{prefix}}-num { font-variant-numeric: tabular-nums; unicode-bidi: isolate; white-space: nowrap }
+[dir=rtl] .{{prefix}}-ico--dir { transform: scaleX(-1) }
+
+/* ---------- 11 Segmented control and select: same 32px line as buttons ---------- */
+.{{prefix}}-seg { display: inline-flex; block-size: var(--uc-h); padding: 2px; gap: 2px; border-radius: var(--uc-r); background: var(--uc-neutral-bg) }
+.{{prefix}}-seg > button { border: 0; background: transparent; border-radius: calc(var(--uc-r) - 2px); padding-inline: 10px; font: inherit; font-size: 13px; color: var(--uc-ink-2); cursor: pointer; white-space: nowrap }
+.{{prefix}}-seg > button[aria-checked=true] { background: var(--surface-base, #fff); color: var(--ink-gray-9, inherit); font-weight: 500; box-shadow: var(--shadow-sm, 0 1px 2px rgba(0,0,0,.1)) }
+.{{prefix}}-seg > button:focus-visible { outline: var(--uc-focus); outline-offset: 1px }

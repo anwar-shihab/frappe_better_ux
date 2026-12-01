@@ -121,3 +121,53 @@ Run at the end of every wave:
 - A migrate on a **clean** site, and a migrate on a site that already has the old version,
   both run in CI or by hand before a wave is accepted.
 - Every claim in a note carries `file:line` or "H".
+
+## 9. Controls and mock coherence
+
+Found in the UI audit of 48 mock screenshots from seven parallel swarms. Defect ids (B1,
+R1, P1 ...) and root causes (RC1 ...) are explained in `controls-spec.md`.
+
+| # | Pitfall | Cause | Fix | Status |
+|---|---|---|---|---|
+| U1 | Every secondary button is a grey fill, so it looks disabled | The shared button helper output `btn btn-default`, and `btn-default` is `--surface-gray-2` | Helper outputs the controls-system classes; secondary is an outline | V |
+| U2 | Buttons of 28, 36, 38 and 40px, radius 6, 8 and 10 in one product | Each swarm wrote its own button CSS | One stylesheet and one box model; delete the others; lint rules R1, R4, R21 | V |
+| U3 | A style fix never reaches some mocks | Seven copies of one stylesheet | Mocks load one file by path; never copy it | V |
+| U4 | All helper text fails 4.5:1 | The muted token pointed at `--ink-gray-5` (about 4.17:1) | Muted is `--ink-gray-6`; lint rule R9 | V |
+| U5 | Buttons come out 6, 8 or 10px | In v16 `--radius-md` is 10px and `--radius-lg` 12px; the mock expected 6px | `var(--radius, 8px)` or one fixed value | V |
+| U6 | Done rows look disabled | Done rows were set to the muted colour | Keep normal contrast; change only the icon | V |
+| U7 | Row heights differ and actions drift | No fixed row height, no action lane | Grid with reserved lanes and fixed heights | V |
+| U8 | No visible focus | Frappe's default ring is about 1.6:1 and was reused | A 2px accent ring, checked by the lint (R14) | V |
+| U9 | Steppers disappear in dark mode | The current mark set its fill and its text from two dark-in-dark tokens, so both went dark | Mark uses ink fill and `--surface-base` text so both flip together | V |
+| U10 | Day units read "d 12" in RTL | Hard-coded string without bidi isolation | `Intl.NumberFormat` unit style inside `<bdi>` | V |
+| U11 | Seven mocks, seven stories: the same setup is 3/5, 4/5 and 3/5; days to file are 6, 12, 13 or 59; the sidebar shows the wrong quarter | Every swarm invented its own numbers | One shared fixture file that every mock renders from, plus one cross-screen pass | V |
+| U12 | Four names for one control; a "Live" pill next to a "Turn on" button | No glossary | One concept, two named states, one verb for the action; a glossary row per concept in the foundation | V |
+| U13 | Seven shells for one product | Each swarm drew its own header and sidebar | One shell partial used by every mock | V |
+| U14 | A sidebar that looks like an inbox | A count on every row | Counts live on pages; keep a few badges with one rule each | OPINION |
+| U15 | Two hubs for one workspace, and a first-run Home that repeats the setup workspace | Two swarms owned one surface | The lead assigns one owner per surface; setup becomes the first-run state of Home | OPINION |
+
+## 10. Feasibility traps found by the strong review
+
+Each was a blocker or high finding against a plan that looked complete. They were read
+against Frappe 16.61.0 and 15.107.0 source. Re-check on your bench: line numbers drift.
+
+| # | Pitfall | Cause | Fix | Status |
+|---|---|---|---|---|
+| F1 | A sidebar section cannot open a workspace in v16 | `get_route` of a sidebar item returns no path unless the item `type` is `Link` (`desk/doctype/sidebar_item/`) | Section break plus a first child Link ("Overview") to the hub workspace; redo the navigation mocks | V |
+| F2 | Sidebar and Dock files never import | Sync reads only `<doctype>/<name>/<name>.json` (`model/sync.py`); a flat `tree.json` is ignored | Use the folder-per-record layout; run `bench migrate` on a clean site to prove it | V |
+| F3 | Dark and RTL styling is dead inside a Custom HTML Block | The block renders in a shadow root; `[data-theme=dark] .x` and `[dir=rtl] .x` never match there (`public/js/frappe/dom.js`, `create_shadow_element`) | Define aliases such as `--<prefix>-*` at document level (custom properties inherit into shadow roots); use only tokens and `:dir(rtl)` inside the block | V |
+| F4 | A per-block copy of the stylesheet costs about 26 KB times the number of blocks | Copy-and-paste build step | Frappe already links `desk.bundle.css` into each shadow root; append a `<link>` to your own css in the block script and drop the copy build and its equality test | V |
+| F5 | A Dashboard Chart shows the first viewer's company to everyone | The chart cache is keyed by chart name only (`utils/dashboard.py`, `cache_source`) | Render with `frappe.Chart` in a block from your own API and key the cache by company and permission scope | V |
+| F6 | A custom-method Number Card leaks or hides data | Without a readable `document_type` the card is hidden from non-System users, and the method itself is publicly callable | Set `document_type`; check permission and company inside the method | V |
+| F7 | Two workspaces ship a card with the same name; one overwrites the other | Same folder, same primary key | Prefix card names per workspace, or one shared card with one owner | V |
+| F8 | Hand-written save hooks for a period lock | ERPNext already refuses posting per company, date range and doctype through Accounting Period and Closed Document | Reuse core; the "lock" is closing an Accounting Period | V |
+| F9 | A hook to a missing function breaks every save, job or asset load | "Pre-seed every hook line" before the code exists | Commit importable no-ops and empty assets; test that every hook path imports | V |
+| F10 | `fixtures` filtered by a name pattern overwrites admin edits and survives uninstall | Records have no `module`; uninstall deletes module rows only | Use an exact name list; delete the records in `after_uninstall` | V |
+| F11 | Unowned hot files cause merge rework: block fixture JSON, sidebar JSON, translation files, the Home workspace | Not listed in the file-ownership table | Upsert blocks in `after_migrate`; one unhide task per wave; per-swarm translation files; one owner for Home | OPINION |
+| F12 | Home loads in 8 or 9 requests; uncached card methods | One call per card | One cached payload per surface, keyed by revision, company and permission scope | OPINION |
+| F13 | Counts ignore User Permission on Company | The cache key does not include the allowed companies | Key on allowed companies; read with `frappe.get_list` | V |
+| F14 | Pills injected into the sidebar vanish | The sidebar re-renders on shell switch; labels are customisable | Re-apply on route change and match by route, not by label | OPINION |
+| F15 | Hard-coded `/app/` routes | v16 routes are `/desk/<slug>` | Use `frappe.set_route` | V |
+| F16 | Estimates too low for a big swarm | Merge rework with 20 or more agents in one wave is not counted | Add about 20% per wave | OPINION |
+
+Pitfall sweep for mocks: run `scripts/ui_lint.js` (zero errors) and the squint checklist in
+`controls-spec.md` section 11, then compare the shared fixture numbers across every mock.

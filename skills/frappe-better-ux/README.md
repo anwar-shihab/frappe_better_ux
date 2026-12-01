@@ -67,7 +67,8 @@ The agent follows `SKILL.md`.
 4. Agents verify what the framework offers and write one binding foundation
    document.
 5. One swarm per category designs journeys, layout, interaction, feasibility
-   and mock-ups. A lead reconciles.
+   and mock-ups. A lead reconciles. A UI lint checks every mock against the
+   controls system (zero errors before review).
 6. Scripts merge the build tasks into waves. Three reviewers challenge the
    plan. You see the design.
 7. If you say go, builders build wave by wave, and scripts verify the result.
@@ -114,6 +115,8 @@ and the feasibility reviewer exist for this.
 |---|---|
 | `docs/philosophy.md` | the thinking behind the method |
 | `docs/phases.md` | detail per phase and the seven contracts |
+| `docs/ui-lint.md` | the UI lint for mock-ups: rules, options, tuning |
+| `references/controls-spec.md` | the controls system: variants, sizes, rows, banners, root causes, defect checklist |
 | `docs/rubrics.md` | categories, rules, review axes, copy and navigation rules |
 | `docs/config.md` | every config key |
 | `docs/determinism.md` | what a script guarantees |

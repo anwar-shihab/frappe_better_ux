@@ -90,7 +90,7 @@ All paths below are under `root` from the config. "D" is deterministic
 | 2 | Capture | D + LLM review | `inventory/plan.json`, `screens/real/`, `screens/index.html` | No blank, login or Traceback shot. Every plan step has a PNG or a logged error. |
 | 3 | Triage | D + LLM | `map/screen_map.csv`, `map/SCREEN_MAP.md`, `map/GAPS.md` | All columns filled. Counts recomputed by script. Zero unmapped surfaces. |
 | 4 | Foundation | LLM | `<root>/docs/00_FOUNDATION.md`, `contracts/foundation.json` | Every mechanism claim cites file:line. Seven contracts present and schema-valid. |
-| 5 | Category swarms | LLM | `plans/<cat>/PLAN.md`, `contracts/<cat>.json`, mock-ups | Contract valid. Every build task has files, deps, effort, risk, fallback, acceptance. |
+| 5 | Category swarms | LLM + D | `plans/<cat>/PLAN.md`, `contracts/<cat>.json`, mock-ups | Contract valid. Every build task has files, deps, effort, risk, fallback, acceptance. Run `ui_lint` on every mock before review: zero errors. |
 | 6 | Insight | LLM | `contracts/insight.json` | Every metric traces to a source doctype and a cost tier. |
 | 7 | Dependency map | D + LLM | `plans/BUILD_WAVES.json`, `plans/MASTER_PLAN.md` | No file owned by two tasks in one wave. DAG acyclic. |
 | 8 | Review and re-plan | LLM (strong model) | `notes/review_*.md`, `plans/FIRST_RELEASE_SLICE.md` | Every blocker and high finding closed or rejected with a reason. |
@@ -252,7 +252,41 @@ One swarm per kept category. Five roles in a fixed partial order, then a lead:
 Mock-up screenshots go to `screens/proposed/` and are registered with
 `state: proposed`. They are never mixed with real screens.
 
-Gate: contract valid; build tasks complete.
+Coherence rule: one scenario, one shell, one vocabulary. Before the first mock,
+write one shared fixture (company name, as-of date, due dates, setup progress,
+counts of blockers and warnings; fictional) and one shell partial (header,
+sidebar, search). Every mock renders from them; none invents its own numbers or
+chrome. Keep a glossary of the names for each concept (one name per control,
+state and count) and use only those words in labels and copy. A cross-screen
+pass that compares the same number on every mock is part of the lead's work.
+
+#### Controls system
+
+Every button, pill, row, banner, stepper and key-value table in a mock uses one
+vocabulary: `references/controls-spec.md` and the starter stylesheet
+`templates/frappe/controls.css` (the `prefix` placeholder). In short:
+
+- Five button variants (primary, secondary, tertiary, destructive, icon), one box
+  model, 32px (28px in compact tables), one radius, labels never wrap.
+- One enabled primary per view, at the inline end of the header. Secondary is an
+  outline, never a grey fill: grey means disabled.
+- Row actions are tertiary buttons in a fixed end-aligned lane; rows in a list
+  have one height; done rows keep normal contrast.
+- Muted text is at least 4.5:1, content text at least 13px, hit areas at least
+  32px, and the focus ring is always visible.
+
+Phase gate: run the lint on every mock before it goes to review, and fix until
+there are zero errors.
+
+```bash
+node scripts/ui_lint.js --mocks <root>/mocks --prefix <prefix> --out <root>/reports/ui_lint.json
+```
+
+Exit 1 means at least one error-level finding. The report is sorted and has no
+timestamps, so a re-run on unchanged mocks is byte-identical. Allowed sets are
+in `scripts/ui_lint_rules.json`; see `docs/ui-lint.md`.
+
+Gate: contract valid; build tasks complete; `ui_lint` reports zero errors.
 
 CHECKPOINT 2 (show the user): before phase 6, show the owner each category's
 mock-ups (labelled PROPOSED) and `PLAN.md` summary. Ask which to keep, cut or
@@ -346,6 +380,9 @@ precedence once in `CONTEXT.md`.
 - Never claim a Frappe mechanism without file:line from the bench source, or
   the mark "H" (hypothesis, not run).
 - Never present a mock-up as a real screen.
+- Never ship a mock with a lint error, or write button, pill or row CSS outside the
+  controls stylesheet.
+- Never let two mocks tell different stories: one scenario, one shell, one vocabulary.
 
 ## 7. Outputs
 
@@ -358,6 +395,7 @@ precedence once in `CONTEXT.md`.
 | `<root>/docs/00_FOUNDATION.md`, `contracts/*.json` | binding design | LLM |
 | `plans/<cat>/PLAN.md`, `plans/MASTER_PLAN.md`, `plans/BUILD_WAVES.json` | plans | LLM + script |
 | `screens/proposed/`, `mocks/` | mock-ups, labelled proposed | LLM |
+| `reports/ui_lint.json` and `.md` | lint report for the mocks (zero errors) | script |
 | `notes/review_*.md`, `plans/FIRST_RELEASE_SLICE.md` | reviews and slice | LLM |
 | `screens/after/`, `reports/verify.json`, `HANDOFF.md` | verification and handoff | script + LLM |
 
@@ -368,5 +406,7 @@ precedence once in `CONTEXT.md`.
 - `docs/phases.md`: detail per phase, the seven contracts.
 - `docs/rubrics.md`: categories, rules R01 to R14, status words, review axes, copy and navigation rules.
 - `docs/config.md`, `docs/determinism.md`, `docs/orchestration.md`, `docs/adapting.md`, `docs/troubleshooting.md`, `docs/glossary.md`.
-- `references/*.md`: Frappe mechanics with file:line (verify on your bench).
+- `references/*.md`: Frappe mechanics with file:line (verify on your bench). The controls
+  rules are in `references/controls-spec.md`; mistakes to sweep are in `references/pitfalls.md`.
+- `docs/ui-lint.md`: the UI lint, its rules and how to tune them.
 - `examples/`: a fictional app run end to end, and a short case study.

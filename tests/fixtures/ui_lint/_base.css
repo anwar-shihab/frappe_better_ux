@@ -1,0 +1,16 @@
+:root{--surface-white:#fff;--surface-base:#fff;--surface-gray-2:#f3f3f3;--surface-gray-3:#ebebeb;--ink-gray-9:#171717;--ink-gray-8:#383838;--ink-gray-7:#525252;--ink-gray-6:#6b6b6b;--outline-gray-2:#d4d4d4;--outline-gray-1:#e8e8e8;--surface-green-2:#e4f5e9;--ink-green-8:#136c34;--surface-amber-2:#fff7d3;--ink-amber-9:#6b4500;--ink-blue-link:#1b5fb4;color-scheme:light}
+[data-theme=dark]{--surface-white:#101010;--surface-base:#101010;--surface-gray-2:#252525;--surface-gray-3:#2e2e2e;--ink-gray-9:#f5f5f5;--ink-gray-8:#e0e0e0;--ink-gray-7:#c4c4c4;--ink-gray-6:#a0a0a0;--outline-gray-2:#4a4a4a;--outline-gray-1:#333;--surface-green-2:#173a24;--ink-green-8:#8be0a6;--surface-amber-2:#3d3010;--ink-amber-9:#f4d58a;--ink-blue-link:#8ab8f5;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--surface-base);color:var(--ink-gray-9);font:13px/20px system-ui,sans-serif}
+.btn{display:inline-flex;align-items:center;gap:6px;block-size:28px;padding:0 12px;border:0;border-radius:8px;font:inherit;font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap;background:var(--surface-gray-2);color:var(--ink-gray-9)}
+.btn:focus-visible{outline:2px solid var(--ink-gray-9);outline-offset:2px}
+.btn.pri{background:var(--ink-gray-9);color:var(--surface-white)}
+.btn.ghost{background:transparent;color:var(--ink-gray-8)}
+.btn.sq{inline-size:28px;block-size:28px;padding:0;justify-content:center}
+.btn svg,.ico{inline-size:16px;block-size:16px;stroke:currentColor;fill:none;stroke-width:1.6}
+.bar{display:flex;gap:8px;padding:12px;align-items:center}
+.pill{display:inline-block;block-size:20px;line-height:20px;padding:0 8px;border-radius:99px;font-size:12px;background:var(--surface-gray-2);color:var(--ink-gray-7)}
+.card{border:1px solid var(--outline-gray-1);border-radius:8px;padding:12px;margin:12px}
+ul.list{list-style:none;margin:0;padding:0}
+ul.list li{display:flex;align-items:center;gap:8px;block-size:44px;padding:0 12px;border-block-end:1px solid var(--outline-gray-1)}
+ul.list li span{flex:1}

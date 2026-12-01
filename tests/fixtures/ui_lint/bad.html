@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>bad</title><link rel="stylesheet" href="_base.css">
+<style>
+.h36{block-size:36px}.narrow{inline-size:70px;white-space:normal;block-size:auto;padding:4px 12px}
+.btn.adhoc{background:#ff00ff;color:#fff}.i20 svg{inline-size:20px;block-size:20px}
+.tiny{inline-size:20px;block-size:20px;padding:0;font-size:10px}.nofocus:focus-visible{outline:none}.nofocus{outline:none}
+.lowc{color:#bbb}.small{font-size:10px}.clip{inline-size:60px;overflow:hidden;white-space:nowrap}
+.pill.bq{background:#ffcc00;color:#333;border-radius:2px;display:inline-block;padding:0 4px;line-height:14px;font-size:12px}
+.asym{padding:0 20px 0 4px}.round{border-radius:14px}
+.dis[disabled]{opacity:1}
+</style></head><body>
+<header class="bar" id="hdr"><button class="btn h36">Tall one</button><button class="btn pri">Primary A</button><button class="btn pri">Primary B</button></header>
+<section class="card"><div class="bar"><button class="btn">Short</button><button class="btn sq"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/></svg></button></div>
+<button class="btn narrow" id="wrap">Accept new figures now</button>
+<button class="btn pri adhoc" id="adhoc">Ad hoc</button>
+<span class="i20 btn" style="display:none"></span><button class="btn i20" id="i20">$SVG Big icon</button>
+<button class="btn tiny" id="tiny">x</button><button class="btn nofocus" id="nofocus">No focus</button>
+<button class="btn dis" disabled id="dis">Disabled</button>
+<button class="btn asym" id="asym">Uneven</button><button class="btn round" id="round">Round</button>
+<p class="lowc">Low contrast helper text</p><p class="small">Tiny text under twelve</p>
+<div class="clip">Clipped text that is much too long</div>
+<span class="pill bq">Square</span></section>
+<section class="card" role="alert" id="callout"><p style="margin:0 0 8px">Banner</p><div class="bar" style="padding:0"><button class="btn">See what changed</button><button class="btn">Accept new figures</button></div></section>
+<section class="card"><ul class="list">
+<li><span>Row one</span><a href="#" id="lnk">Open drafts</a></li>
+<li style="block-size:60px"><span>Row two</span><button class="btn ghost">Review</button></li>
+<li style="opacity:.5"><span>Row three</span></li><li><span>Row four</span></li></ul></section>
+<section class="card"><div style="display:flex"><button class="btn" id="mir" style="margin-left:240px">Mirror me</button></div></section>
+<button class="btn sq" id="nolabel"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/></svg></button>
+</body></html>

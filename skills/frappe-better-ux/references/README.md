@@ -15,6 +15,7 @@ your own bench.
 | `workspaces-and-blocks.md` | 4, 5, 9 | build Home and hubs, number cards, charts, Custom HTML Blocks |
 | `forms-and-guided-flows.md` | 5, 9 | add banners and guided setup without a wizard type |
 | `design-tokens-and-theming.md` | 4, 5, 9 | use tokens, dark mode, RTL, icons and components |
+| `controls-spec.md` | 4, 5, 8, 9 | draw buttons, pills, rows, banners and steppers one way; lint mocks (`ui_lint.js`) |
 | `health-and-notifications.md` | 4, 5 | design the "needs attention" engine |
 | `metrics-and-cost-tiers.md` | 4, 6 | choose numbers, cost tiers, snapshots, trends |
 | `categorisation-rubric.md` | 3 | group screens by how people work (rules R01 to R14) |
@@ -31,7 +32,7 @@ your own bench.
 1. `capability-matrix.md` (run the probe).
 2. `categorisation-rubric.md` and `capture-states.md` (inventory).
 3. `frappe-v16-navigation.md`, `workspaces-and-blocks.md`, `navigation-heuristics.md`.
-4. `design-tokens-and-theming.md`, `copy-and-voice.md`.
+4. `design-tokens-and-theming.md`, `controls-spec.md`, `copy-and-voice.md`.
 5. `health-and-notifications.md`, `metrics-and-cost-tiers.md`, `forms-and-guided-flows.md`.
 6. `review-lenses.md`, `v15-fallback.md`, `pitfalls.md`.
 

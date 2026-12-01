@@ -1,0 +1,324 @@
+{
+  "_doc": "Rules as data for ui_lint.js. Allowed sets (heights, radius, icon sizes) and thresholds (contrast, hit area, font size) live here, so a project tunes them with --rules, --set or a json ui-lint block in its controls spec. The token {prefix} in a string is replaced by classPrefix (--prefix). Colour tokens are CSS values (var(--x) or literals) resolved in the live page per theme. Frappe v16 tokens are the defaults.",
+  "classPrefix": "app",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "tolerance": {
+    "px": 0.6,
+    "rowPx": 2,
+    "color": 3
+  },
+  "selectors": {
+    "control": "button, [role=button], input[type=button], input[type=submit], input[type=reset], a[class*=btn], [class*=btn-], [class*=-btn], .btn, [data-lint=control], .{prefix}-btn",
+    "controlExclude": "[role=tab], [role=menuitem], [role=option], [role=radio], [role=switch], [role=checkbox], [aria-checked], [aria-selected], .dropdown-item, [data-lint=skip], .btn-group, [class*=btn-group], [class*=btn-reset], [class*=drop-icon]",
+    "region": "section, article, aside, nav, header, footer, form, dialog, [role=dialog], [role=region], [role=alert], [role=banner], [class*=card], [class*=callout], [class*=banner], [class*=modal], [class*=dlg], [class*=panel]",
+    "dialog": "dialog, [role=dialog], [role=alertdialog], [class*=modal], [class*=dlg]",
+    "badge": "[class*=badge], [class*=pill], [class*=chip], [class*=indicator], [class*=tag], .{prefix}-count, .{prefix}-status",
+    "row": "li, tr, [role=row], [role=listitem], [class*=row], [class*=item], .{prefix}-lrow",
+    "icon": "svg, img, i[class*=icon], i[class*=ico], .icon, [class*=ico]",
+    "progress": "[role=progressbar], progress, [class*=progress] > *, [class*=bar] > i",
+    "caption": "[data-caption], .caption, [class*=badge], [class*=pill], [class*=chip], [class*=indicator]",
+    "ignore": "[data-lint-ignore], script, style, noscript, template, .avatar-frame, .body-sidebar .sidebar-items"
+  },
+  "R1": {
+    "severity": "error",
+    "heights": [
+      28,
+      32
+    ]
+  },
+  "R2": {
+    "severity": "error"
+  },
+  "R3": {
+    "severity": "error",
+    "pageSeverity": "warn",
+    "maxPerRegion": 1,
+    "pageExact": 1,
+    "ignoreFiles": []
+  },
+  "R4": {
+    "severity": "error",
+    "props": [
+      "height",
+      "fontSize",
+      "radius",
+      "paddingBlock",
+      "paddingInline",
+      "fontWeight"
+    ],
+    "adjacentGapPx": 40
+  },
+  "R5": {
+    "severity": "error",
+    "allowedVariants": [
+      "danger",
+      "ghost",
+      "link",
+      "outline",
+      "primary",
+      "secondary"
+    ],
+    "variants": {
+      "primary": {
+        "bg": [
+          "var(--ink-gray-9)",
+          "var(--surface-gray-9)",
+          "var(--surface-gray-8)",
+          "var(--surface-gray-7)",
+          "var(--primary)",
+          "var(--ink-gray-8)"
+        ],
+        "fg": [
+          "var(--surface-white)",
+          "var(--ink-white)",
+          "var(--surface-base)",
+          "var(--ink-gray-1)",
+          "var(--ink-gray-2)",
+          "#fff",
+          "#ffffff"
+        ]
+      },
+      "secondary": {
+        "bg": [
+          "var(--surface-gray-2)",
+          "var(--surface-gray-3)",
+          "var(--surface-base)",
+          "var(--surface-gray-1)"
+        ],
+        "fg": [
+          "var(--ink-gray-9)",
+          "var(--ink-gray-8)",
+          "var(--ink-gray-7)"
+        ]
+      },
+      "ghost": {
+        "fg": [
+          "var(--ink-gray-9)",
+          "var(--ink-gray-8)",
+          "var(--ink-gray-7)",
+          "var(--ink-gray-6)",
+          "var(--ink-blue-9)",
+          "var(--ink-blue-8)"
+        ]
+      },
+      "danger": {
+        "bg": [
+          "var(--surface-red-5)",
+          "var(--surface-red-6)",
+          "var(--surface-red-7)",
+          "var(--surface-red-2)",
+          "var(--surface-red-3)"
+        ],
+        "fg": [
+          "var(--surface-white)",
+          "var(--ink-white)",
+          "#fff",
+          "var(--ink-red-3)",
+          "var(--ink-red-4)",
+          "var(--ink-red-8)",
+          "var(--ink-red-9)"
+        ]
+      },
+      "link": {
+        "fg": [
+          "var(--ink-blue-link)",
+          "var(--ink-blue-3)",
+          "var(--ink-blue-7)",
+          "var(--ink-blue-8)",
+          "var(--ink-gray-9)",
+          "var(--ink-gray-7)",
+          "var(--primary)",
+          "var(--ink-blue-8)",
+          "var(--ink-blue-9)",
+          "var(--ink-green-9)",
+          "var(--ink-red-9)",
+          "var(--ink-amber-9)",
+          "var(--ink-green-8)",
+          "var(--ink-red-8)",
+          "var(--ink-gray-8)"
+        ]
+      },
+      "outline": {
+        "border": [
+          "var(--outline-gray-2)",
+          "var(--outline-gray-3)",
+          "var(--outline-gray-4)",
+          "var(--outline-gray-5)"
+        ],
+        "fg": [
+          "var(--ink-gray-9)",
+          "var(--ink-gray-8)",
+          "var(--ink-gray-7)",
+          "var(--ink-gray-9)"
+        ]
+      }
+    },
+    "border": [
+      "var(--outline-gray-1)",
+      "var(--outline-gray-2)",
+      "var(--outline-gray-3)",
+      "var(--outline-gray-4)",
+      "var(--surface-gray-2)",
+      "var(--surface-gray-3)",
+      "var(--outline-gray-5)"
+    ],
+    "fillMinContrastForPrimary": 4.5
+  },
+  "R6": {
+    "severity": "error",
+    "iconSizes": [
+      16
+    ],
+    "labelSeverity": "error",
+    "mixedIconsSeverity": "warn"
+  },
+  "R7": {
+    "severity": "error",
+    "heights": [
+      18,
+      20,
+      22,
+      24
+    ],
+    "shape": "pill",
+    "fontSizes": [
+      11,
+      12,
+      13
+    ],
+    "maxStylesPerList": 5,
+    "styles": {
+      "neutral": {
+        "bg": [
+          "var(--surface-gray-2)",
+          "var(--surface-gray-3)"
+        ],
+        "fg": [
+          "var(--ink-gray-6)",
+          "var(--ink-gray-7)",
+          "var(--ink-gray-8)",
+          "var(--ink-gray-9)"
+        ]
+      },
+      "success": {
+        "bg": [
+          "var(--surface-green-2)",
+          "var(--surface-green-3)"
+        ],
+        "fg": [
+          "var(--ink-green-7)",
+          "var(--ink-green-8)",
+          "var(--ink-green-9)",
+          "var(--ink-green-3)"
+        ]
+      },
+      "warning": {
+        "bg": [
+          "var(--surface-amber-2)",
+          "var(--surface-amber-3)"
+        ],
+        "fg": [
+          "var(--ink-amber-8)",
+          "var(--ink-amber-9)",
+          "var(--ink-amber-3)"
+        ]
+      },
+      "danger": {
+        "bg": [
+          "var(--surface-red-2)",
+          "var(--surface-red-3)"
+        ],
+        "fg": [
+          "var(--ink-red-7)",
+          "var(--ink-red-8)",
+          "var(--ink-red-9)",
+          "var(--ink-red-3)"
+        ]
+      },
+      "info": {
+        "bg": [
+          "var(--surface-blue-2)",
+          "var(--surface-blue-3)"
+        ],
+        "fg": [
+          "var(--ink-blue-7)",
+          "var(--ink-blue-8)",
+          "var(--ink-blue-9)",
+          "var(--ink-blue-3)"
+        ]
+      }
+    }
+  },
+  "R8": {
+    "severity": "error",
+    "minRows": 3,
+    "actionLaneSeverity": "error",
+    "leadIconSeverity": "warn"
+  },
+  "R9": {
+    "severity": "error",
+    "text": 4.5,
+    "large": 3.0,
+    "largePx": 24,
+    "largeBoldPx": 18.66,
+    "uiBorder": 3.0,
+    "uiBorderSeverity": "warn",
+    "maxPerPage": 400
+  },
+  "R10": {
+    "severity": "warn",
+    "belowSeverity": "error",
+    "min": 32,
+    "hardMin": 24
+  },
+  "R11": {
+    "severity": "error",
+    "min": 12,
+    "captionMin": 11
+  },
+  "R12": {
+    "severity": "error",
+    "clipSeverity": "warn",
+    "offscreenSeverity": "warn"
+  },
+  "R13": {
+    "severity": "warn",
+    "tolerancePx": 3
+  },
+  "R14": {
+    "severity": "error"
+  },
+  "R15": {
+    "severity": "error"
+  },
+  "R16": {
+    "severity": "warn",
+    "proseSlackChars": 24
+  },
+  "R17": {
+    "severity": "warn",
+    "minOpacity": 0.7
+  },
+  "R18": {
+    "severity": "warn"
+  },
+  "R19": {
+    "severity": "warn",
+    "regionPattern": "banner|alert|callout|dialog|modal|dlg|foot|ft|toast|notice"
+  },
+  "R20": {
+    "severity": "error",
+    "tolerancePx": 1
+  },
+  "R21": {
+    "severity": "error",
+    "radius": [
+      8
+    ]
+  },
+  "pageVariants": {},
+  "ignoreFiles": []
+}

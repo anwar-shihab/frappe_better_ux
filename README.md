@@ -30,7 +30,7 @@ No counts, no hints                            1 chart, activity timeline
 | `skills/frappe-better-ux/SKILL.md` | the instructions an agent follows |
 | `skills/frappe-better-ux/README.md` | human guide |
 | `skills/frappe-better-ux/docs/` | philosophy, phases, rubrics, config, orchestration |
-| `skills/frappe-better-ux/scripts/` | discovery, triage, capture, verify, orchestration |
+| `skills/frappe-better-ux/scripts/` | discovery, triage, capture, verify, orchestration, UI lint |
 | `skills/frappe-better-ux/templates/` | config, role prompts, contracts, Frappe files |
 | `skills/frappe-better-ux/references/` | Frappe mechanics with file and line |
 | `skills/frappe-better-ux/examples/` | a fictional app run end to end, and a case study |

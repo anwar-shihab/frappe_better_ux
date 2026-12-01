@@ -71,6 +71,22 @@ by number.
 | 6 | Naming | File names, doctype names, CSS prefix, JS namespace, throwaway prefix |
 | 7 | Build tasks | F-01 and up: id, files, depends_on, effort, risk, v15 fallback, acceptance |
 
+## Phase 5. Mock-up gate and coherence
+
+- Shared fixture: one JSON file (for example `mocks/shared/scenario.json`) holds the
+  fictional company, the as-of date, due dates, setup progress, and the counts of
+  blockers and warnings. Every mock reads it. A review that finds the same number
+  differing between two mocks is a blocker, not a nit.
+- Shared shell: one partial (`mocks/shared/shell.html`) draws the header, sidebar and
+  search. A mock may add content, never its own chrome.
+- Shared vocabulary: one glossary row per concept (one name per control and state). A
+  second name for the same thing is a defect.
+- Controls system: mocks use `templates/frappe/controls.css` and follow
+  `references/controls-spec.md`.
+- Lint gate: `node scripts/ui_lint.js --mocks <root>/mocks --prefix <prefix>` must exit 0
+  (zero errors) before the review phase. Warnings go on the reviewer's list. See
+  `docs/ui-lint.md`.
+
 ## Phase 5. What each role must not do
 
 - The journeys role does not design screens.
@@ -79,7 +95,9 @@ by number.
 - The feasibility role does not change the layout. It reports what cannot be
   built and offers the nearest option.
 - The mock-up role does not invent features. Every element in a mock-up
-  traces to a layout row.
+  traces to a layout row. It does not invent numbers (they come from the shared
+  fixture) or controls (they come from the controls system), and it runs the lint
+  on every mock.
 - The lead is the only one who resolves conflicts, and it lists the top five
   decisions and the open questions.
 

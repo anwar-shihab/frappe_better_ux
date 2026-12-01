@@ -16,6 +16,7 @@ Terms: `<app>` is the app package, `<module>` the module folder, `<scrub>` the m
 | `custom_html_block.json` + `blocks/` | fixtures (see `hooks_snippet.py`) | no: fixtures or a patch | works; check shadow rendering |
 | `module_onboarding.json`, `onboarding_step_*.json` | `<app>/<scrub>/module_onboarding/...` and `onboarding_step/...` | yes | works |
 | `ux_tokens.css`, `components.css` | `<app>/public/css/` | n/a | works through the fallback variables |
+| `controls.css` | `<app>/public/css/` (one copy; fill `{{prefix}}` first) | n/a | works through the fallback variables |
 | `sidebar_badges.js` | `<app>/public/js/` | n/a | not needed |
 | `form_banner.js` | `<app>/public/js/` | n/a | works (`set_intro` only) |
 | `health_check.py` and `test_health_check.py` | `<app>/health/engine.py` and `test_engine.py` | n/a | works |
