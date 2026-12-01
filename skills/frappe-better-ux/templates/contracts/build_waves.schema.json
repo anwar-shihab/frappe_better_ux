@@ -1,0 +1,51 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "properties": {
+    "critical_path": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "waves": {
+      "items": {
+        "properties": {
+          "files_owned_by_task": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "id": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "tasks": {
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "tasks",
+          "files_owned_by_task"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    }
+  },
+  "required": [
+    "waves",
+    "critical_path"
+  ],
+  "title": "Build waves",
+  "type": "object"
+}

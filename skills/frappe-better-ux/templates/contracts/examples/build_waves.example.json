@@ -1,0 +1,31 @@
+{
+  "critical_path": [
+    "F-01",
+    "day_to_day-01",
+    "day_to_day-02"
+  ],
+  "waves": [
+    {
+      "files_owned_by_task": {
+        "acme_rent/public/css/ux_tokens.css": "F-01"
+      },
+      "id": 0,
+      "name": "Foundation",
+      "tasks": [
+        "F-01"
+      ]
+    },
+    {
+      "files_owned_by_task": {
+        "acme_rent/api/cards.py": "day_to_day-01",
+        "acme_rent/public/js/lease_banner.js": "day_to_day-02"
+      },
+      "id": 1,
+      "name": "Day-to-day",
+      "tasks": [
+        "day_to_day-01",
+        "day_to_day-02"
+      ]
+    }
+  ]
+}

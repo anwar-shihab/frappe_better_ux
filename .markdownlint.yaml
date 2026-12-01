@@ -1,0 +1,9 @@
+# markdownlint-cli2 config. Keep prose readable; do not fight tables and long lines.
+default: true
+MD013: false        # line length: tables and commands are long
+MD024:
+  siblings_only: true
+MD033: false        # inline HTML allowed (details, kbd)
+MD036: false
+MD041: false        # SKILL.md starts with front matter
+MD060: false

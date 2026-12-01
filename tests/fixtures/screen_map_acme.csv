@@ -1,0 +1,7 @@
+id,category,also_used_in,name,kind,status,primary_user,frequency,where,purpose,why,rule_id,confidence,reachable_from_workspace,lane,notes
+S001,day_to_day,,Lease,doctype,built,operator,daily,Acme Rent,Record a lease,Submittable with custom fields,R05,high,yes,day_to_day,
+S002,configuration,,Landlord Settings,doctype,built,owner,rare,Acme Rent,Company defaults,Single doctype,R01,high,yes,configuration,
+S003,configuration,,Lease Template,doctype,built,owner,rare,Acme Rent,Code list,Code list doctype,R03,high,yes,configuration,
+S004,cycle_close,,Month-end Rent Run,report,built,owner,monthly,Acme Rent,Close the month,Report with period filter,R06,medium,yes,cycle_close,
+S005,admin_tools,,Fix orphan schedules,button,built,admin,rare,Acme Rent,Repair data,Repair method name,R09,high,no,admin_tools,
+S006,insight,,Rent due,number_card,built,owner,daily,Acme Rent,Show rent due,Number card,R08,high,yes,insight,

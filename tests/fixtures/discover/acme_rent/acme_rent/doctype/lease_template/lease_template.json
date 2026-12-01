@@ -1,0 +1,26 @@
+{
+ "autoname": "field:template_name",
+ "doctype": "DocType",
+ "fields": [
+  {
+   "fieldname": "template_name",
+   "fieldtype": "Data",
+   "label": "Template Name"
+  },
+  {
+   "fieldname": "term_months",
+   "fieldtype": "Int",
+   "label": "Term Months"
+  }
+ ],
+ "module": "Acme Rent",
+ "name": "Lease Template",
+ "permissions": [
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Acme Manager",
+   "write": 1
+  }
+ ]
+}

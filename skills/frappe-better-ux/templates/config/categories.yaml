@@ -1,0 +1,94 @@
+# Categories rubric. Ask the questions in order; the first "yes" wins.
+# Primary category = where the user DOES the work (not where the result is read).
+# Edit freely: drop a category, rename it (label), or add your own (see custom_example).
+version: 1
+order_rule: "Custom categories are inserted before admin_tools."
+categories:
+  - id: onboarding
+    label: Onboarding
+    question: "Is it done once per company or record to make the app usable, or is it master data set when a record is created?"
+    frequency: [once, on-event]
+    personas: [owner, admin]
+    signals:
+      - "Single doctype or profile with one record per company"
+      - "Master doctypes (item, party, address) that the app only adds custom fields to"
+      - "Setup wizard, readiness check, module onboarding"
+  - id: day_to_day
+    label: Day-to-day
+    question: "Is it touched while creating or correcting a transaction, or while clearing an exception queue?"
+    frequency: [per-document, daily]
+    personas: [operator]
+    signals:
+      - "Submittable doctypes, their custom fields and form buttons"
+      - "List filters, inbox of exceptions, validate and submit handlers"
+  - id: cycle_close
+    label: Cycle close
+    question: "Does it run on an outside calendar (month, quarter, year, regulator) with prepare, review and finish steps?"
+    frequency: [monthly, quarterly, yearly]
+    personas: [owner, operator]
+    signals:
+      - "Script or query reports with a period filter"
+      - "Period lock or closing doctypes, checklists"
+    optional: true            # omit when the app has no cycle; the category list in fbux.yaml wins
+  - id: insight
+    label: Insight
+    question: "Is it read-only and for decisions or health, not for doing a task?"
+    frequency: [daily, periodic]
+    personas: [owner]
+    signals:
+      - "Dashboards, number cards, charts, summary indicators"
+      - "Reports without a period filter, report-builder reports"
+  - id: configuration
+    label: Configuration
+    question: "Does it change behaviour later and rarely (yearly, when law or company changes, when something is wrong)?"
+    frequency: [yearly, on-event]
+    personas: [admin, owner]
+    signals:
+      - "Single settings doctypes, code lists, roles, switches"
+  - id: admin_tools
+    label: Admin tools
+    question: "Is it rare, risky and for few people (install, repair, validate, audit, developer tools)?"
+    frequency: [on-event, once]
+    personas: [admin]
+    signals:
+      - "Whitelisted bulk methods, patches, CLI commands, back-fill and test dialogs, uninstall guards"
+custom_example:                # copy into `categories:` to add a category
+  id: partner_portal
+  label: Partner portal
+  question: "Does an outside party (tenant, supplier, customer) use it through the website or portal?"
+  frequency: [daily]
+  personas: [operator]
+tie_breakers:
+  - "Primary = where the user works; the other goes in `also_used_in`."
+  - "Master data beats transaction."
+  - "Repair or bulk fix beats Day-to-day: it is Admin tools."
+  - "A form that is both onboarding and settings is Onboarding with also_used_in = configuration."
+  - "Primary user = who does it most often, not who is allowed."
+status_enum:
+  built: "Exists and works in the repository."
+  partly: "One row has a built half and an unbuilt half; say which in notes."
+  doc-only: "A runbook or step outside the product. Never counts as built."
+  mock-only: "A mock-up or prototype exists."
+  planned: "Only in a plan."
+frequency_enum: [once, yearly, on-event, monthly/quarterly, daily, per-document, never (automatic)]
+kind_enum: [doctype, child table, report, workspace, form section, field, button, dialog, indicator, print format, dashboard, list view, background job, install/migrate step, CLI command, runbook, decision, user flow, page, web form]
+dedupe_rules:
+  - "Join built, mock and plan twins into one row; status = the best honest state; keep every reference in `where`."
+  - "Group tiny fields into one row per form section."
+  - "Theme and RTL variants of a mock are one row."
+  - "Same field or form named twice: merge and use `also_used_in`."
+  - "Same concept at two scopes (site-wide checklist, per-document warning): two rows that name each other."
+  - "Reports: one row per distinct screen state or action."
+gap_taxonomy:
+  - stored-state-missing
+  - data-integrity
+  - workspace-not-a-hub
+  - no-reminders-or-scheduled-jobs
+  - onboarding-without-checklist
+  - insight-empty
+  - unbuilt-integration-screens
+  - stock-duplicate-confusion
+  - reachable-only-through-menus
+  - inert-fields
+  - no-owner
+  - docs-disagree-with-code

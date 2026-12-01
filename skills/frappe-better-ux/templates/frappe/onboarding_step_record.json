@@ -1,0 +1,15 @@
+{
+  "action": "Create Entry",
+  "action_label": "Add record",
+  "description": "Your first record appears on Home.",
+  "doctype": "Onboarding Step",
+  "is_complete": 0,
+  "is_single": 0,
+  "is_skipped": 0,
+  "name": "{{module}} First Record",
+  "reference_document": "{{doctype}}",
+  "show_form_tour": 0,
+  "show_full_form": 0,
+  "title": "Add your first record",
+  "validate_action": 1
+}

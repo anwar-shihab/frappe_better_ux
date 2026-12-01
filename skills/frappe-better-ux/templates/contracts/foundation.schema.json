@@ -1,0 +1,240 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "node": {
+      "properties": {
+        "badge": {
+          "type": "string"
+        },
+        "children": {
+          "items": {
+            "$ref": "#/definitions/node"
+          },
+          "type": "array"
+        },
+        "default_state": {
+          "enum": [
+            "open",
+            "closed"
+          ]
+        },
+        "icon": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 24,
+          "type": "string"
+        },
+        "opens": {
+          "type": "string"
+        },
+        "roles": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "icon",
+        "opens",
+        "roles"
+      ],
+      "type": "object"
+    },
+    "task": {
+      "additionalProperties": false,
+      "properties": {
+        "acceptance": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "depends_on": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "effort_days": {
+          "minimum": 0,
+          "type": "number"
+        },
+        "files": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "id": {
+          "pattern": "^[A-Za-z0-9_]+-[0-9]{2,3}$",
+          "type": "string"
+        },
+        "risk": {
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        "title": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "v15_fallback": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "files",
+        "depends_on",
+        "effort_days",
+        "risk",
+        "v15_fallback",
+        "acceptance"
+      ],
+      "type": "object"
+    }
+  },
+  "properties": {
+    "app": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "build_tasks": {
+      "items": {
+        "$ref": "#/definitions/task"
+      },
+      "type": "array"
+    },
+    "components": {
+      "items": {
+        "properties": {
+          "class": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "tones": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "class"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "health_ref": {
+      "type": "string"
+    },
+    "metrics_ref": {
+      "type": "string"
+    },
+    "naming": {
+      "properties": {
+        "css_prefix": {
+          "type": "string"
+        },
+        "doctype_prefix": {
+          "type": "string"
+        },
+        "js_namespace": {
+          "type": "string"
+        },
+        "report_prefix": {
+          "type": "string"
+        },
+        "throwaway_prefix": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "css_prefix",
+        "js_namespace",
+        "throwaway_prefix"
+      ],
+      "type": "object"
+    },
+    "nav_tree": {
+      "items": {
+        "$ref": "#/definitions/node"
+      },
+      "maxItems": 7,
+      "minItems": 1,
+      "type": "array"
+    },
+    "prefix": {
+      "pattern": "^[a-z][a-z0-9]{1,15}$",
+      "type": "string"
+    },
+    "target": {
+      "properties": {
+        "fallback": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "version": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "version"
+      ],
+      "type": "object"
+    },
+    "tokens": {
+      "items": {
+        "properties": {
+          "alias": {
+            "type": "string"
+          },
+          "fallback": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "v16": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "role",
+          "v16",
+          "alias"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "app",
+    "prefix",
+    "target",
+    "nav_tree",
+    "tokens",
+    "components",
+    "naming",
+    "build_tasks"
+  ],
+  "title": "Foundation contract",
+  "type": "object"
+}

@@ -1,0 +1,26 @@
+{
+ "doctype": "DocType",
+ "fields": [
+  {
+   "fieldname": "note",
+   "fieldtype": "Text",
+   "label": "Note"
+  },
+  {
+   "fieldname": "lease",
+   "fieldtype": "Link",
+   "label": "Lease",
+   "options": "Lease"
+  }
+ ],
+ "module": "Acme Rent",
+ "name": "Audit Note",
+ "permissions": [
+  {
+   "create": 1,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+  "action": "View Report",
+  "doctype": "Onboarding Step",
+  "is_complete": 0,
+  "is_skipped": 0,
+  "name": "{{module}} View Report",
+  "reference_report": "{{report}}",
+  "report_reference_doctype": "{{doctype}}",
+  "report_type": "Script Report",
+  "show_form_tour": 0,
+  "show_full_form": 0,
+  "title": "Open your first report",
+  "validate_action": 0
+}

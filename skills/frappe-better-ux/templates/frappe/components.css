@@ -1,0 +1,45 @@
+/* components.css - component starter for {{app}}. Requires ux_tokens.css. Prefix: {{prefix}}.
+ * Components: hero, stat tile, pill, callout, check row, empty state, key-value, skeleton, segmented control.
+ * Tones are set with a modifier: -ok, -warn, -bad, -info. Logical properties only; no emoji; SVG icons only. */
+.{{prefix}}-hero { display: flex; flex-wrap: wrap; align-items: center; gap: var(--{{prefix}}-gap); padding: 20px; background: var(--{{prefix}}-surface-1); border: 1px solid var(--{{prefix}}-line); border-radius: var(--{{prefix}}-radius); color: var(--{{prefix}}-ink); }
+.{{prefix}}-hero__title { margin: 0; font-size: var(--text-xl, 18px); font-weight: 600; }
+.{{prefix}}-hero__text  { margin: 0; color: var(--{{prefix}}-ink-soft); }
+.{{prefix}}-hero__action { margin-inline-start: auto; }
+
+.{{prefix}}-stat { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; background: var(--{{prefix}}-surface); border: 1px solid var(--{{prefix}}-line); border-radius: var(--{{prefix}}-radius); box-shadow: var(--{{prefix}}-shadow); color: var(--{{prefix}}-ink); text-decoration: none; }
+.{{prefix}}-stat:hover { border-color: var(--{{prefix}}-line-strong); }
+.{{prefix}}-stat:focus-visible { outline: none; box-shadow: var(--{{prefix}}-focus); }
+.{{prefix}}-stat__label { color: var(--{{prefix}}-ink-soft); font-size: var(--text-sm, 12px); }
+.{{prefix}}-stat__value { font-size: var(--text-2xl, 24px); font-weight: 600; font-variant-numeric: tabular-nums; unicode-bidi: isolate; }
+.{{prefix}}-stat__hint  { color: var(--{{prefix}}-ink-faint); font-size: var(--text-sm, 12px); }
+
+.{{prefix}}-pill { display: inline-flex; align-items: center; gap: 4px; padding-block: 1px; padding-inline: 8px; border-radius: 999px; font-size: var(--text-xs, 11px); font-weight: 500; background: var(--{{prefix}}-surface-2); color: var(--{{prefix}}-ink-soft); unicode-bidi: isolate; }
+.{{prefix}}-pill.{{prefix}}-ok   { background: var(--{{prefix}}-ok-bg);   color: var(--{{prefix}}-ok-ink); }
+.{{prefix}}-pill.{{prefix}}-warn { background: var(--{{prefix}}-warn-bg); color: var(--{{prefix}}-warn-ink); }
+.{{prefix}}-pill.{{prefix}}-bad  { background: var(--{{prefix}}-bad-bg);  color: var(--{{prefix}}-bad-ink); }
+.{{prefix}}-pill.{{prefix}}-info { background: var(--{{prefix}}-info-bg); color: var(--{{prefix}}-info-ink); }
+
+.{{prefix}}-callout { display: flex; gap: 10px; align-items: flex-start; padding: 10px 14px; border-radius: var(--{{prefix}}-radius-sm); border-inline-start: 3px solid currentColor; background: var(--{{prefix}}-info-bg); color: var(--{{prefix}}-info-ink); }
+.{{prefix}}-callout.{{prefix}}-ok   { background: var(--{{prefix}}-ok-bg);   color: var(--{{prefix}}-ok-ink); }
+.{{prefix}}-callout.{{prefix}}-warn { background: var(--{{prefix}}-warn-bg); color: var(--{{prefix}}-warn-ink); }
+.{{prefix}}-callout.{{prefix}}-bad  { background: var(--{{prefix}}-bad-bg);  color: var(--{{prefix}}-bad-ink); }
+.{{prefix}}-callout__body { color: var(--{{prefix}}-ink); }
+
+.{{prefix}}-check { display: flex; align-items: center; gap: 10px; padding-block: 8px; border-block-end: 1px solid var(--{{prefix}}-line); }
+.{{prefix}}-check__label { flex: 1; color: var(--{{prefix}}-ink); }
+
+.{{prefix}}-empty { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 32px 16px; text-align: center; color: var(--{{prefix}}-ink-soft); }
+.{{prefix}}-empty__title { margin: 0; color: var(--{{prefix}}-ink); font-weight: 600; }
+
+.{{prefix}}-kv { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0; }
+.{{prefix}}-kv dt { color: var(--{{prefix}}-ink-soft); }
+.{{prefix}}-kv dd { margin: 0; color: var(--{{prefix}}-ink); }
+
+.{{prefix}}-seg { display: inline-flex; border: 1px solid var(--{{prefix}}-line-strong); border-radius: var(--{{prefix}}-radius-sm); overflow: hidden; }
+.{{prefix}}-seg button { padding-block: 4px; padding-inline: 12px; border: 0; background: var(--{{prefix}}-surface); color: var(--{{prefix}}-ink-soft); cursor: pointer; }
+.{{prefix}}-seg button[aria-pressed="true"] { background: var(--{{prefix}}-surface-2); color: var(--{{prefix}}-ink); font-weight: 600; }
+.{{prefix}}-seg button:focus-visible { outline: none; box-shadow: inset var(--{{prefix}}-focus); }
+
+.{{prefix}}-skeleton { background: linear-gradient(90deg, var(--{{prefix}}-surface-2) 25%, var(--{{prefix}}-surface-1) 50%, var(--{{prefix}}-surface-2) 75%); background-size: 200% 100%; border-radius: var(--{{prefix}}-radius-sm); min-block-size: 1em; animation: {{prefix}}-shimmer 1.2s linear infinite; }
+@keyframes {{prefix}}-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .{{prefix}}-skeleton { animation: none; } }

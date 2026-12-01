@@ -1,0 +1,14 @@
+{
+  "app": "frappe",
+  "doctypes": [
+    {"name": "ToDo", "issingle": 0, "istable": 0,
+     "fields": [
+       {"fieldname": "status", "fieldtype": "Select", "label": "Status", "options": "Open\nClosed\nCancelled", "in_standard_filter": 1},
+       {"fieldname": "priority", "fieldtype": "Select", "label": "Priority", "options": "High\nMedium\nLow"},
+       {"fieldname": "description", "fieldtype": "Text Editor", "label": "Description", "reqd": 1}
+     ]}
+  ],
+  "reports": [],
+  "workspaces": [{"name": "Home"}],
+  "pages": []
+}

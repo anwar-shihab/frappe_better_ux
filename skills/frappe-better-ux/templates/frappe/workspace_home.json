@@ -1,0 +1,54 @@
+{
+  "app": "{{app}}",
+  "charts": [],
+  "content": "[{\"id\": \"{{prefix}}h001\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>{{module}}</b></span>\", \"col\": 12}}, {\"id\": \"{{prefix}}c001\", \"type\": \"custom_block\", \"data\": {\"custom_block_name\": \"{{prefix}} Health Panel\", \"col\": 12}}, {\"id\": \"{{prefix}}n001\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"{{module}} Open Items\", \"col\": 4}}, {\"id\": \"{{prefix}}n002\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"{{module}} Overdue Items\", \"col\": 4}}, {\"id\": \"{{prefix}}s001\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"{{prefix}}h002\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Go to</b></span>\", \"col\": 12}}, {\"id\": \"{{prefix}}k001\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"{{doctype}} list\", \"col\": 4}}, {\"id\": \"{{prefix}}k002\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"{{module}} settings\", \"col\": 4}}]",
+  "custom_blocks": [
+    {
+      "custom_block_name": "{{prefix}} Health Panel",
+      "label": "{{prefix}} Health Panel"
+    }
+  ],
+  "docstatus": 0,
+  "doctype": "Workspace",
+  "for_user": "",
+  "hide_custom": 0,
+  "icon": "house",
+  "idx": 0,
+  "is_hidden": 0,
+  "label": "{{module}} Home",
+  "links": [],
+  "module": "{{module}}",
+  "name": "{{module}} Home",
+  "number_cards": [
+    {
+      "label": "{{module}} Open Items",
+      "number_card_name": "{{module}} Open Items"
+    },
+    {
+      "label": "{{module}} Overdue Items",
+      "number_card_name": "{{module}} Overdue Items"
+    }
+  ],
+  "parent_page": "",
+  "public": 1,
+  "quick_lists": [],
+  "roles": [],
+  "sequence_id": 1.0,
+  "shortcuts": [
+    {
+      "doc_view": "List",
+      "label": "{{doctype}} list",
+      "link_to": "{{doctype}}",
+      "type": "DocType"
+    },
+    {
+      "doc_view": "",
+      "label": "{{module}} settings",
+      "link_to": "{{settings_doctype}}",
+      "type": "DocType"
+    }
+  ],
+  "standard": 1,
+  "title": "{{module}} Home",
+  "type": "Workspace"
+}

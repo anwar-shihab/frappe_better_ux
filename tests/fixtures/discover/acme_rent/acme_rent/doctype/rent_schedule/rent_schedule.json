@@ -1,0 +1,18 @@
+{
+ "doctype": "DocType",
+ "fields": [
+  {
+   "fieldname": "due_date",
+   "fieldtype": "Date",
+   "label": "Due Date"
+  },
+  {
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "label": "Amount"
+  }
+ ],
+ "istable": 1,
+ "module": "Acme Rent",
+ "name": "Rent Schedule"
+}

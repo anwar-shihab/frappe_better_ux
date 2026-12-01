@@ -1,0 +1,305 @@
+{
+  "_comment": "Every double-brace placeholder in templates/{config,roles,docs,contracts,frappe}. group: config = from fbux.resolved.json; run = per unit or lane; script = produced by a script; doc = written by the author or agent; frappe = per module starter values. Unfilled placeholders in generated output are errors.",
+  "placeholders": {
+    "adr_number": {
+      "description": "ADR number, three digits",
+      "example": "001",
+      "group": "doc"
+    },
+    "adr_title": {
+      "description": "ADR title",
+      "example": "Use home plus hubs navigation",
+      "group": "doc"
+    },
+    "app": {
+      "description": "App package name (first app when several)",
+      "example": "acme_rent",
+      "group": "config"
+    },
+    "bench_table": {
+      "description": "Rendered markdown table of benches, header included: Version, Path, Site, URL, Run as, Node",
+      "example": "| Version | Path | Site | URL | Run as | Node |\n|---|---|---|---|---|---|\n| v16 | /srv/bench16 | a16.localhost | http://a16.localhost:8000 | frappe | /usr/bin/node |",
+      "group": "script"
+    },
+    "benches_used": {
+      "description": "Benches used in verification",
+      "example": "v16, v15",
+      "group": "doc"
+    },
+    "category": {
+      "description": "Category id",
+      "example": "day_to_day",
+      "group": "run"
+    },
+    "category_count": {
+      "description": "Distinct categories in the CSV (render_map.py)",
+      "example": "6",
+      "group": "script"
+    },
+    "category_label": {
+      "description": "Category display name (honours cycle_label)",
+      "example": "Day-to-day",
+      "group": "run"
+    },
+    "category_question": {
+      "description": "Question from categories.yaml",
+      "example": "Is it touched while creating or correcting a transaction?",
+      "group": "run"
+    },
+    "category_sections": {
+      "description": "Rendered per-category tables (render_map.py)",
+      "example": "markdown",
+      "group": "script"
+    },
+    "counts_table": {
+      "description": "Category x status counts, recomputed (render_map.py)",
+      "example": "markdown table",
+      "group": "script"
+    },
+    "critical_path": {
+      "description": "Critical path ids, joined with \" -> \"",
+      "example": "F-01 -> day_to_day-01",
+      "group": "script"
+    },
+    "date": {
+      "description": "ISO date given by the author, never by the script",
+      "example": "2027-01-28",
+      "group": "doc"
+    },
+    "deciders": {
+      "description": "Roles that decided",
+      "example": "lead, architect",
+      "group": "doc"
+    },
+    "dock_icon": {
+      "description": "Dock icon name; a \"-soft\" or \"-duotone\" suffix is allowed on v16",
+      "example": "building-2-soft",
+      "group": "frappe"
+    },
+    "doctype": {
+      "description": "Main doctype of the module",
+      "example": "Lease",
+      "group": "frappe"
+    },
+    "fallback": {
+      "description": "Fallback Frappe major version, or \"none\"",
+      "example": "15",
+      "group": "config"
+    },
+    "fallback_icon": {
+      "description": "Icon of the fallback-version workspace (feather or emoji name)",
+      "example": "file",
+      "group": "frappe"
+    },
+    "files": {
+      "description": "Space-separated absolute paths of the marker files a unit waits for (step0.md)",
+      "example": "/work/status/done/a.done",
+      "group": "run"
+    },
+    "header_icon": {
+      "description": "Lucide icon name for the sidebar header",
+      "example": "building-2",
+      "group": "frappe"
+    },
+    "hub_icon": {
+      "description": "Lucide icon name of a hub workspace",
+      "example": "file-text",
+      "group": "frappe"
+    },
+    "id": {
+      "description": "Unit id (preamble.md)",
+      "example": "fnd_navigation",
+      "group": "run"
+    },
+    "journeys": {
+      "description": "Intro line for persona journeys",
+      "example": "Top 5 screens in order.",
+      "group": "doc"
+    },
+    "lane": {
+      "description": "Capture lane id",
+      "example": "masters",
+      "group": "run"
+    },
+    "manager_role": {
+      "description": "Role that may see the onboarding",
+      "example": "Acme Manager",
+      "group": "frappe"
+    },
+    "marker": {
+      "description": "Absolute path of the unit's done marker (finish.md)",
+      "example": "/work/status/done/fnd_navigation.done",
+      "group": "run"
+    },
+    "max_lanes_per_bench": {
+      "description": "capture.max_lanes_per_bench",
+      "example": "3",
+      "group": "config"
+    },
+    "module": {
+      "description": "Module display name (Title Case)",
+      "example": "Acme Rent",
+      "group": "frappe"
+    },
+    "module_scrub": {
+      "description": "Module folder name (lowercase, underscores). Used in destination paths only",
+      "example": "acme_rent",
+      "group": "frappe"
+    },
+    "module_slug": {
+      "description": "Module name lowercase with hyphens (workspace route slug)",
+      "example": "acme-rent",
+      "group": "frappe"
+    },
+    "outputs": {
+      "description": "Comma-separated output paths the unit may write (preamble.md)",
+      "example": "/work/notes/fnd_navigation.md",
+      "group": "run"
+    },
+    "parity_summary": {
+      "description": "Result line of parity.js",
+      "example": "12 identical, 3 cosmetic, 1 functional",
+      "group": "doc"
+    },
+    "persona_id": {
+      "description": "Persona id from config",
+      "example": "owner",
+      "group": "doc"
+    },
+    "persona_label": {
+      "description": "Persona display name",
+      "example": "Owner",
+      "group": "doc"
+    },
+    "persona_roles": {
+      "description": "Frappe roles of the persona",
+      "example": "Acme Manager",
+      "group": "doc"
+    },
+    "personas": {
+      "description": "Comma list of persona labels",
+      "example": "Owner, Operator, Admin",
+      "group": "config"
+    },
+    "prefix": {
+      "description": "CSS and JS prefix, throwaway doc prefix",
+      "example": "acme",
+      "group": "config"
+    },
+    "product": {
+      "description": "One-sentence product line",
+      "example": "Rent roll and invoicing for small landlords",
+      "group": "config"
+    },
+    "project_rules": {
+      "description": "Project rule files that win over the skill, comma list",
+      "example": "AGENTS.md",
+      "group": "config"
+    },
+    "reference_app": {
+      "description": "Benchmark app path or the word null",
+      "example": "null",
+      "group": "config"
+    },
+    "report": {
+      "description": "A report name that exists (unique, never a core name)",
+      "example": "Acme Rent Roll",
+      "group": "frappe"
+    },
+    "required_field": {
+      "description": "Field of the settings doctype that completes the step",
+      "example": "company_name",
+      "group": "frappe"
+    },
+    "review_notes": {
+      "description": "Rejected or adapted review findings",
+      "example": "None",
+      "group": "doc"
+    },
+    "root": {
+      "description": "Run workspace path",
+      "example": "./fbux-work",
+      "group": "config"
+    },
+    "rtl_language": {
+      "description": "Name of the right-to-left language for draft strings",
+      "example": "Arabic",
+      "group": "config"
+    },
+    "screen_name": {
+      "description": "Name of one screen in a plan",
+      "example": "Lease queue",
+      "group": "doc"
+    },
+    "settings_doctype": {
+      "description": "Single doctype for settings",
+      "example": "Acme Settings",
+      "group": "frappe"
+    },
+    "skill_dir": {
+      "description": "Path of the installed skill folder (contains scripts/ and templates/)",
+      "example": ".claude/skills/frappe-better-ux",
+      "group": "config"
+    },
+    "status_file": {
+      "description": "Path of the status file the unit updates on finish",
+      "example": "/work/status/fnd_navigation.json",
+      "group": "run"
+    },
+    "target": {
+      "description": "Target Frappe major version",
+      "example": "16",
+      "group": "config"
+    },
+    "task_count": {
+      "description": "Number of build tasks (swarmkit.py waves)",
+      "example": "24",
+      "group": "script"
+    },
+    "text": {
+      "description": "Body of a NOTICE (notice.md)",
+      "example": "Use the new tokens file.",
+      "group": "run"
+    },
+    "total_rows": {
+      "description": "Row count of screen_map.csv (render_map.py)",
+      "example": "93",
+      "group": "script"
+    },
+    "unit_id": {
+      "description": "Unit id of the agent that writes the doc",
+      "example": "day_to_day-lead",
+      "group": "run"
+    },
+    "verify_summary": {
+      "description": "Result line of verify_pages.js",
+      "example": "0 console errors, 0 Tracebacks",
+      "group": "doc"
+    },
+    "version": {
+      "description": "Bench version key",
+      "example": "v16",
+      "group": "run"
+    },
+    "wait_cap_min": {
+      "description": "Maximum minutes to wait in STEP 0",
+      "example": "180",
+      "group": "run"
+    },
+    "wave": {
+      "description": "Build wave number",
+      "example": "1",
+      "group": "run"
+    },
+    "wave_count": {
+      "description": "Number of waves",
+      "example": "5",
+      "group": "script"
+    },
+    "when_you_need": {
+      "description": "Rendered \"When you need to\" table (render_map.py)",
+      "example": "markdown table",
+      "group": "script"
+    }
+  }
+}

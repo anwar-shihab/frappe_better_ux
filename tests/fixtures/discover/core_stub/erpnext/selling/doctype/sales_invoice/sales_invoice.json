@@ -1,0 +1,7 @@
+{
+ "doctype": "DocType",
+ "fields": [],
+ "is_submittable": 1,
+ "module": "Accounts",
+ "name": "Sales Invoice"
+}

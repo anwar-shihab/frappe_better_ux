@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+*.egg-info/
+
+# Node
+node_modules/
+
+# Run workspaces and local config (never commit real app data)
+fbux-work/
+fbux.yaml
+fbux.resolved.json
+*.local.yaml
+.env
+.env.*
+
+# Screenshots and captures from real runs
+*.png
+!examples/**/*.png
+!tests/fixtures/**/*.png
+
+# Editors and OS
+.DS_Store
+.idea/
+.vscode/
+*.swp

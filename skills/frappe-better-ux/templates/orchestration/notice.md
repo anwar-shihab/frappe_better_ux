@@ -1,0 +1,1 @@
+> NOTICE {{date}}: {{text}} Re-read this file at your next milestone. If a notice changes what you do, follow it and add a heading "Rule check" to your note that says what you changed. A late notice is a request to re-read, never a request to start over.

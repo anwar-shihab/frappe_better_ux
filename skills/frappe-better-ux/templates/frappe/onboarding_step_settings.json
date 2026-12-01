@@ -1,0 +1,16 @@
+{
+  "action": "Update Settings",
+  "description": "These settings control how {{module}} works.",
+  "doctype": "Onboarding Step",
+  "field": "{{required_field}}",
+  "is_complete": 0,
+  "is_single": 1,
+  "is_skipped": 0,
+  "name": "{{module}} Create Settings",
+  "reference_document": "{{settings_doctype}}",
+  "show_form_tour": 0,
+  "show_full_form": 0,
+  "title": "Fill in your settings",
+  "validate_action": 1,
+  "value_to_validate": "1"
+}

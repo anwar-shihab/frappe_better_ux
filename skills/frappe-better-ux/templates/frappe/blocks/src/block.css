@@ -1,0 +1,23 @@
+/* One source of CSS for every Custom HTML Block. build_blocks.py pastes it into each block fixture.
+ * The block renders in a shadow root: page CSS does not reach it, but CSS variables inherit.
+ * Aliases are repeated on .{{prefix}}-block so the block works without ux_tokens.css. */
+.{{prefix}}-block {
+	--{{prefix}}-ink: var(--ink-gray-9, var(--text-color, #1f272e));
+	--{{prefix}}-ink-soft: var(--ink-gray-7, var(--text-muted, #4c5a67));
+	--{{prefix}}-line: var(--outline-gray-1, var(--border-color, #ededed));
+	--{{prefix}}-surface: var(--surface-base, var(--card-bg, #ffffff));
+	--{{prefix}}-ok-bg: var(--surface-green-2, #e4f5e9);   --{{prefix}}-ok-ink: var(--ink-green-8, #18794e);
+	--{{prefix}}-warn-bg: var(--surface-amber-2, #fff7d3); --{{prefix}}-warn-ink: var(--ink-amber-9, #915930);
+	--{{prefix}}-bad-bg: var(--surface-red-2, #fff0f0);    --{{prefix}}-bad-ink: var(--ink-red-8, #b52a2a);
+	--{{prefix}}-info-bg: var(--surface-blue-2, #e6f2ff);  --{{prefix}}-info-ink: var(--ink-blue-8, #1a56a8);
+	padding: 14px 16px; background: var(--{{prefix}}-surface); border: 1px solid var(--{{prefix}}-line);
+	border-radius: var(--radius-lg, 8px); color: var(--{{prefix}}-ink);
+}
+.{{prefix}}-block__head { display: flex; align-items: center; justify-content: space-between; margin-block-end: 8px; }
+.{{prefix}}-block__row { display: flex; align-items: center; gap: 10px; padding-block: 6px; border-block-end: 1px solid var(--{{prefix}}-line); }
+.{{prefix}}-block__row a { flex: 1; color: var(--{{prefix}}-ink); text-decoration: none; }
+.{{prefix}}-pill { display: inline-flex; padding-block: 1px; padding-inline: 8px; border-radius: 999px; font-size: 11px; font-weight: 500; unicode-bidi: isolate; }
+.{{prefix}}-ok { background: var(--{{prefix}}-ok-bg); color: var(--{{prefix}}-ok-ink); }
+.{{prefix}}-warn { background: var(--{{prefix}}-warn-bg); color: var(--{{prefix}}-warn-ink); }
+.{{prefix}}-bad { background: var(--{{prefix}}-bad-bg); color: var(--{{prefix}}-bad-ink); }
+.{{prefix}}-info { background: var(--{{prefix}}-info-bg); color: var(--{{prefix}}-info-ink); }

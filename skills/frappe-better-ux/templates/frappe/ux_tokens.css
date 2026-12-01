@@ -1,0 +1,42 @@
+/* ux_tokens.css - design tokens for {{app}}.
+ * Aliases of Frappe v16 tokens with Frappe 15 fallbacks. Change a colour here once and the whole UX follows.
+ * Ship as app_include_css. Verify every variable name on your bench with `discover.py probe` (token names are listed there).
+ * Logical properties only. Colour is never the only signal. */
+:root {
+  /* text */
+  --{{prefix}}-ink:         var(--ink-gray-9, var(--text-color, #1f272e));
+  --{{prefix}}-ink-soft:    var(--ink-gray-7, var(--text-muted, #4c5a67));
+  --{{prefix}}-ink-faint:   var(--ink-gray-5, var(--text-light, #74808b));
+  /* surfaces and lines */
+  --{{prefix}}-surface:     var(--surface-base, var(--card-bg, #ffffff));
+  --{{prefix}}-surface-1:   var(--surface-gray-1, var(--subtle-fg, #f8f8f8));
+  --{{prefix}}-surface-2:   var(--surface-gray-2, var(--bg-light-gray, #f3f3f3));
+  --{{prefix}}-line:        var(--outline-gray-1, var(--border-color, #ededed));
+  --{{prefix}}-line-strong: var(--outline-gray-2, var(--dark-border-color, #d1d8dd));
+  /* tones: background and text colour for ok, warn, bad, info */
+  --{{prefix}}-ok-bg:       var(--surface-green-2, #e4f5e9);
+  --{{prefix}}-ok-ink:      var(--ink-green-8, #18794e);
+  --{{prefix}}-warn-bg:     var(--surface-amber-2, #fff7d3);
+  --{{prefix}}-warn-ink:    var(--ink-amber-9, #915930);
+  --{{prefix}}-bad-bg:      var(--surface-red-2, #fff0f0);
+  --{{prefix}}-bad-ink:     var(--ink-red-8, #b52a2a);
+  --{{prefix}}-info-bg:     var(--surface-blue-2, #e6f2ff);
+  --{{prefix}}-info-ink:    var(--ink-blue-8, #1a56a8);
+  /* shape and motion */
+  --{{prefix}}-radius:      var(--radius-lg, 8px);
+  --{{prefix}}-radius-sm:   var(--radius-md, 6px);
+  --{{prefix}}-shadow:      var(--shadow-xs, 0 1px 2px rgba(0, 0, 0, 0.06));
+  --{{prefix}}-focus:       var(--focus-outline-default, 0 0 0 2px rgba(46, 130, 255, 0.5));
+  --{{prefix}}-gap:         12px;
+  --{{prefix}}-dur:         150ms;
+}
+/* Frappe flips the ink and surface scales itself in dark mode. Override only what has no Frappe token. */
+:root[data-theme="dark"] {
+  --{{prefix}}-ok-bg:   rgba(52, 168, 83, 0.18);
+  --{{prefix}}-warn-bg: rgba(245, 180, 0, 0.18);
+  --{{prefix}}-bad-bg:  rgba(229, 62, 62, 0.20);
+  --{{prefix}}-info-bg: rgba(46, 130, 255, 0.20);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --{{prefix}}-dur: 0ms; }
+}

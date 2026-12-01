@@ -1,0 +1,8 @@
+{
+  "app": "frappe",
+  "prefix": "fbux",
+  "root": "./fbux-work",
+  "benches": {"v16": {"site": "site-a.localhost", "url": "http://site-a.localhost:8000"}},
+  "login": {"user": "Administrator", "password_env": "FBUX_PASSWORD"},
+  "capture": {"viewport": [1440, 900], "settle_ms": 1500, "retries": 3, "themes": ["light", "dark"], "hints": {}}
+}

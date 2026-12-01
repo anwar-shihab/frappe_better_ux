@@ -1,0 +1,340 @@
+# Worked example: units.yaml for the case-study app (hand-trimmed from the real run).
+# Single source of truth for orchestration. `swarmkit.py validate` must pass on it.
+# Notes:
+#  - The real run used 6 triage workers, 15 triage agents in total, then the units below.
+#  - Phase 1 (triage) is not repeated here: it ran as one workflow before this DAG existed.
+#  - Units with `model: opus` are the judgement points: synthesis, leads, reviews, replan.
+#  - Every unit writes only the paths in `outputs`, all inside its own lane.
+root: ./fbux-work
+concurrency: {per_workflow: auto, max_workflows: auto}
+preamble: templates/orchestration/preamble.md
+models: {default: default, opus: [reviews, lead, synthesis, replan]}
+units:
+  - id: inv-profile
+    role: capture_lane
+    deps: []
+    outputs: [inventory/profile.json]
+    vars: {lane: profile}
+  - id: inv-codelists
+    role: capture_lane
+    deps: []
+    outputs: [inventory/codelists.json]
+    vars: {lane: codelists}
+  - id: inv-custom-field-catalog
+    role: capture_lane
+    deps: []
+    outputs: [inventory/custom-field-catalog.json]
+    vars: {lane: custom-field-catalog}
+  - id: inv-sales-invoice
+    role: capture_lane
+    deps: []
+    outputs: [inventory/sales-invoice.json]
+    vars: {lane: sales-invoice}
+  - id: inv-purchase-invoice
+    role: capture_lane
+    deps: []
+    outputs: [inventory/purchase-invoice.json]
+    vars: {lane: purchase-invoice}
+  - id: inv-journal-entry
+    role: capture_lane
+    deps: []
+    outputs: [inventory/journal-entry.json]
+    vars: {lane: journal-entry}
+  - id: inv-report-return
+    role: capture_lane
+    deps: []
+    outputs: [inventory/report-return.json]
+    vars: {lane: report-return}
+  - id: inv-report-details
+    role: capture_lane
+    deps: []
+    outputs: [inventory/report-details.json]
+    vars: {lane: report-details}
+  - id: inv-print-export
+    role: capture_lane
+    deps: []
+    outputs: [inventory/print-export.json]
+    vars: {lane: print-export}
+  - id: inv-admin-tools
+    role: capture_lane
+    deps: []
+    outputs: [inventory/admin-tools.json]
+    vars: {lane: admin-tools}
+  - id: inv-masters
+    role: capture_lane
+    deps: []
+    outputs: [inventory/masters.json]
+    vars: {lane: masters}
+  - id: inv-workspace-roles
+    role: capture_lane
+    deps: []
+    outputs: [inventory/workspace-roles.json]
+    vars: {lane: workspace-roles}
+  - id: inv-states-errors
+    role: capture_lane
+    deps: []
+    outputs: [inventory/states-errors.json]
+    vars: {lane: states-errors}
+  - id: inv-merge
+    role: capture_lane
+    deps: [inv-profile, inv-codelists, inv-custom-field-catalog, inv-sales-invoice, inv-purchase-invoice, inv-journal-entry, inv-report-return, inv-report-details, inv-print-export, inv-admin-tools, inv-masters, inv-workspace-roles, inv-states-errors]
+    outputs: [docs/SCREEN_INVENTORY.md]
+    vars: {lane: merge}
+  - id: inv-v15-parity
+    role: capture_lane
+    deps: [inv-merge]
+    outputs: [inventory/parity.json]
+    vars: {lane: v15-parity, version: v15}
+  - id: inv-review
+    role: capture_review
+    deps: [inv-merge, inv-v15-parity]
+    outputs: [notes/inv-review.md]
+    model: opus
+  - id: inv-fix
+    role: capture_review
+    deps: [inv-review]
+    outputs: [notes/inv-fix.md]
+  - id: fnd-capabilities
+    role: fnd_capabilities
+    deps: []
+    outputs: [notes/foundation/capabilities.md]
+  - id: fnd-benchmark
+    role: fnd_benchmark
+    deps: []
+    outputs: [notes/foundation/benchmark.md]
+  - id: fnd-navigation
+    role: fnd_navigation
+    deps: []
+    outputs: [notes/foundation/navigation.md]
+  - id: fnd-design-system
+    role: fnd_design_system
+    deps: []
+    outputs: [notes/foundation/design-system.md]
+  - id: fnd-health
+    role: fnd_health
+    deps: []
+    outputs: [notes/foundation/health.md]
+  - id: fnd-metrics
+    role: fnd_metrics
+    deps: []
+    outputs: [notes/foundation/metrics.md]
+  - id: fnd-synthesis
+    role: fnd_synthesis
+    deps: [fnd-capabilities, fnd-benchmark, fnd-navigation, fnd-design-system, fnd-health, fnd-metrics]
+    outputs: [docs/ux/00_FOUNDATION.md, contracts/foundation.json]
+    model: opus
+  - id: onboarding-journeys
+    role: journeys
+    deps: [fnd-synthesis]
+    outputs: [notes/onboarding/journeys.md]
+    vars: {category: onboarding}
+  - id: onboarding-layout
+    role: layout
+    deps: [fnd-synthesis]
+    outputs: [notes/onboarding/layout.md]
+    vars: {category: onboarding}
+  - id: onboarding-interaction
+    role: interaction
+    deps: [onboarding-journeys, onboarding-layout]
+    outputs: [notes/onboarding/interaction.md]
+    vars: {category: onboarding}
+  - id: onboarding-feasibility
+    role: feasibility
+    deps: [onboarding-journeys, onboarding-layout]
+    outputs: [notes/onboarding/feasibility.md]
+    vars: {category: onboarding}
+  - id: onboarding-mockups
+    role: mockups
+    deps: [onboarding-layout, onboarding-interaction]
+    outputs: [notes/onboarding/mockups.md]
+    vars: {category: onboarding}
+  - id: onboarding-lead
+    role: lead
+    deps: [onboarding-journeys, onboarding-layout, onboarding-interaction, onboarding-feasibility, onboarding-mockups, fnd-synthesis]
+    outputs: [plans/onboarding/PLAN.md]
+    model: opus
+    vars: {category: onboarding}
+  - id: day-to-day-journeys
+    role: journeys
+    deps: [fnd-synthesis]
+    outputs: [notes/day-to-day/journeys.md]
+    vars: {category: day-to-day}
+  - id: day-to-day-layout
+    role: layout
+    deps: [fnd-synthesis]
+    outputs: [notes/day-to-day/layout.md]
+    vars: {category: day-to-day}
+  - id: day-to-day-interaction
+    role: interaction
+    deps: [day-to-day-journeys, day-to-day-layout]
+    outputs: [notes/day-to-day/interaction.md]
+    vars: {category: day-to-day}
+  - id: day-to-day-feasibility
+    role: feasibility
+    deps: [day-to-day-journeys, day-to-day-layout]
+    outputs: [notes/day-to-day/feasibility.md]
+    vars: {category: day-to-day}
+  - id: day-to-day-mockups
+    role: mockups
+    deps: [day-to-day-layout, day-to-day-interaction]
+    outputs: [notes/day-to-day/mockups.md]
+    vars: {category: day-to-day}
+  - id: day-to-day-lead
+    role: lead
+    deps: [day-to-day-journeys, day-to-day-layout, day-to-day-interaction, day-to-day-feasibility, day-to-day-mockups, fnd-synthesis]
+    outputs: [plans/day-to-day/PLAN.md]
+    model: opus
+    vars: {category: day-to-day}
+  - id: period-close-journeys
+    role: journeys
+    deps: [fnd-synthesis]
+    outputs: [notes/period-close/journeys.md]
+    vars: {category: period-close}
+  - id: period-close-layout
+    role: layout
+    deps: [fnd-synthesis]
+    outputs: [notes/period-close/layout.md]
+    vars: {category: period-close}
+  - id: period-close-interaction
+    role: interaction
+    deps: [period-close-journeys, period-close-layout]
+    outputs: [notes/period-close/interaction.md]
+    vars: {category: period-close}
+  - id: period-close-feasibility
+    role: feasibility
+    deps: [period-close-journeys, period-close-layout]
+    outputs: [notes/period-close/feasibility.md]
+    vars: {category: period-close}
+  - id: period-close-mockups
+    role: mockups
+    deps: [period-close-layout, period-close-interaction]
+    outputs: [notes/period-close/mockups.md]
+    vars: {category: period-close}
+  - id: period-close-lead
+    role: lead
+    deps: [period-close-journeys, period-close-layout, period-close-interaction, period-close-feasibility, period-close-mockups, fnd-synthesis]
+    outputs: [plans/period-close/PLAN.md]
+    model: opus
+    vars: {category: period-close}
+  - id: configuration-journeys
+    role: journeys
+    deps: [fnd-synthesis]
+    outputs: [notes/configuration/journeys.md]
+    vars: {category: configuration}
+  - id: configuration-layout
+    role: layout
+    deps: [fnd-synthesis]
+    outputs: [notes/configuration/layout.md]
+    vars: {category: configuration}
+  - id: configuration-interaction
+    role: interaction
+    deps: [configuration-journeys, configuration-layout]
+    outputs: [notes/configuration/interaction.md]
+    vars: {category: configuration}
+  - id: configuration-feasibility
+    role: feasibility
+    deps: [configuration-journeys, configuration-layout]
+    outputs: [notes/configuration/feasibility.md]
+    vars: {category: configuration}
+  - id: configuration-mockups
+    role: mockups
+    deps: [configuration-layout, configuration-interaction]
+    outputs: [notes/configuration/mockups.md]
+    vars: {category: configuration}
+  - id: configuration-lead
+    role: lead
+    deps: [configuration-journeys, configuration-layout, configuration-interaction, configuration-feasibility, configuration-mockups, fnd-synthesis]
+    outputs: [plans/configuration/PLAN.md]
+    model: opus
+    vars: {category: configuration}
+  - id: admin-tools-journeys
+    role: journeys
+    deps: [fnd-synthesis]
+    outputs: [notes/admin-tools/journeys.md]
+    vars: {category: admin-tools}
+  - id: admin-tools-layout
+    role: layout
+    deps: [fnd-synthesis]
+    outputs: [notes/admin-tools/layout.md]
+    vars: {category: admin-tools}
+  - id: admin-tools-interaction
+    role: interaction
+    deps: [admin-tools-journeys, admin-tools-layout]
+    outputs: [notes/admin-tools/interaction.md]
+    vars: {category: admin-tools}
+  - id: admin-tools-feasibility
+    role: feasibility
+    deps: [admin-tools-journeys, admin-tools-layout]
+    outputs: [notes/admin-tools/feasibility.md]
+    vars: {category: admin-tools}
+  - id: admin-tools-mockups
+    role: mockups
+    deps: [admin-tools-layout, admin-tools-interaction]
+    outputs: [notes/admin-tools/mockups.md]
+    vars: {category: admin-tools}
+  - id: admin-tools-lead
+    role: lead
+    deps: [admin-tools-journeys, admin-tools-layout, admin-tools-interaction, admin-tools-feasibility, admin-tools-mockups, fnd-synthesis]
+    outputs: [plans/admin-tools/PLAN.md]
+    model: opus
+    vars: {category: admin-tools}
+  - id: insight-analytics
+    role: insight_analytics
+    deps: [onboarding-lead, day-to-day-lead, period-close-lead, configuration-lead, admin-tools-lead]
+    outputs: [notes/insight/analytics.md]
+    vars: {category: insight}
+  - id: insight-journeys
+    role: journeys
+    deps: [onboarding-lead, day-to-day-lead, period-close-lead, configuration-lead, admin-tools-lead]
+    outputs: [notes/insight/journeys.md]
+    vars: {category: insight}
+  - id: insight-layout
+    role: layout
+    deps: [onboarding-lead, day-to-day-lead, period-close-lead, configuration-lead, admin-tools-lead]
+    outputs: [notes/insight/layout.md]
+    vars: {category: insight}
+  - id: insight-interaction
+    role: interaction
+    deps: [insight-journeys, insight-layout]
+    outputs: [notes/insight/interaction.md]
+    vars: {category: insight}
+  - id: insight-feasibility
+    role: feasibility
+    deps: [insight-journeys, insight-layout]
+    outputs: [notes/insight/feasibility.md]
+    vars: {category: insight}
+  - id: insight-mockups
+    role: mockups
+    deps: [insight-layout, insight-interaction]
+    outputs: [notes/insight/mockups.md]
+    vars: {category: insight}
+  - id: insight-lead
+    role: lead
+    deps: [insight-analytics, insight-journeys, insight-layout, insight-interaction, insight-feasibility, insight-mockups]
+    outputs: [plans/insight/PLAN.md]
+    model: opus
+    vars: {category: insight}
+  - id: ux-depmap
+    role: depmap
+    deps: [onboarding-lead, day-to-day-lead, period-close-lead, configuration-lead, admin-tools-lead, insight-lead]
+    outputs: [plans/BUILD_WAVES.json, plans/MASTER_PLAN.md]
+  - id: ux-review-product
+    role: review_product
+    deps: [ux-depmap]
+    outputs: [notes/review_product.md]
+    model: opus
+  - id: ux-review-frappe
+    role: review_frappe
+    deps: [ux-depmap]
+    outputs: [notes/review_frappe.md]
+    model: opus
+  - id: ux-review-a11y-risk
+    role: review_a11y
+    deps: [ux-depmap]
+    outputs: [notes/review_a11y-risk.md]
+    model: opus
+  - id: ux-replan
+    role: replan
+    deps: [ux-review-product, ux-review-frappe, ux-review-a11y-risk]
+    outputs: [plans/FIRST_RELEASE_SLICE.md]
+    model: opus

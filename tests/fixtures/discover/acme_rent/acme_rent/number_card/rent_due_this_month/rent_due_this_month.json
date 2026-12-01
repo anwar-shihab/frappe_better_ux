@@ -1,0 +1,9 @@
+{
+ "doctype": "Number Card",
+ "is_standard": 1,
+ "label": "Rent due this month",
+ "method": "acme_rent.api.get_rent_due",
+ "module": "Acme Rent",
+ "name": "Rent Due This Month",
+ "type": "Custom"
+}

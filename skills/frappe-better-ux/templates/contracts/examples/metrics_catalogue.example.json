@@ -1,0 +1,52 @@
+{
+  "conventions": {
+    "tiers": {
+      "T0": "one indexed query",
+      "T1": "pure Python",
+      "T2": "heavy, O(rows), nightly only",
+      "T3": "read of a stored snapshot"
+    }
+  },
+  "metrics": [
+    {
+      "audience": [
+        "owner",
+        "operator"
+      ],
+      "cache": "none",
+      "definition": "Count of Rent Schedule rows with status Unpaid and due_date before today.",
+      "empty_state": "All clear. No rent is overdue.",
+      "id": "M01",
+      "name": "rent_overdue_count",
+      "on_page_load": true,
+      "owner_hub": "day_to_day",
+      "permissions": "Role Acme User; company scope",
+      "refresh": "page load",
+      "snapshot_field": "overdue_count",
+      "source": "doctype Rent Schedule (indexed: status, due_date)",
+      "tier": "T0",
+      "v15_equivalent": "Same Number Card (Custom)",
+      "widget": "number_card_custom"
+    },
+    {
+      "audience": [
+        "owner"
+      ],
+      "cache": "nightly snapshot",
+      "definition": "Rent collected per month for the last 12 months.",
+      "empty_state": "No data yet. The first trend appears tomorrow.",
+      "id": "M02",
+      "name": "rent_collected_trend",
+      "on_page_load": true,
+      "owner_hub": "insight",
+      "permissions": "Role Acme Manager",
+      "refresh": "nightly job",
+      "snapshot_field": "collected_amount",
+      "source": "doctype Acme Rent Snapshot",
+      "tier": "T3",
+      "v15_equivalent": "Dashboard Chart (Custom source)",
+      "widget": "chart_custom"
+    }
+  ],
+  "version": "1.0"
+}

@@ -1,0 +1,19 @@
+{
+  "app": "{{app}}",
+  "docstatus": 0,
+  "doctype": "Dock",
+  "idx": 0,
+  "items": [
+    {
+      "added": 0,
+      "hidden": 0,
+      "icon": "{{dock_icon}}",
+      "link_to": "{{module}}",
+      "link_type": "Sidebar",
+      "title": "{{module}}"
+    }
+  ],
+  "name": "{{app}}",
+  "standard": 1,
+  "user": ""
+}

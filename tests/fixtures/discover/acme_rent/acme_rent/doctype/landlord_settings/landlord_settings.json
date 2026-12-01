@@ -1,0 +1,20 @@
+{
+ "doctype": "DocType",
+ "fields": [
+  {
+   "fieldname": "default_grace_days",
+   "fieldtype": "Int",
+   "label": "Default Grace Days"
+  }
+ ],
+ "issingle": 1,
+ "module": "Acme Rent",
+ "name": "Landlord Settings",
+ "permissions": [
+  {
+   "read": 1,
+   "role": "Acme Manager",
+   "write": 1
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+# fbux.yaml - example configuration for the fictional app "Acme Rent".
+# Copy to your project as fbux.yaml and edit every value.
+# Validate with:  python3 scripts/fbux_config.py check --config fbux.yaml
+# All data in this file is fictional.
+
+# --- What to redesign -------------------------------------------------------
+app: acme_rent                  # required. A list is allowed for several apps: apps: [acme_rent, acme_billing]
+modules: [Acme Rent]            # default: all modules of the app(s)
+prefix: acme                    # CSS class prefix .acme-*, JS namespace acme.ux, throwaway docs "ZZ acme Tmp"
+product: "Rent roll and invoicing for small landlords"   # one sentence, used in every agent brief
+reference_app: null             # path to a benchmark app (for example ../other_app) or null to skip the benchmark
+
+# --- Where the work lives ---------------------------------------------------
+root: ./fbux-work               # run workspace: notes, screens, plans. Never inside the app package
+project_rules: [AGENTS.md]      # read first by every agent; they win over this skill
+
+# --- Frappe versions and benches --------------------------------------------
+target: {version: 16, fallback: 15}     # fallback: null when you support one version only
+benches:
+  v16: {path: /srv/bench16, site: a16.localhost, url: "http://a16.localhost:8000", user: frappe, node: /usr/bin/node, bench_bin: /usr/local/bin}
+  v15: {path: /srv/bench15, site: a15.localhost, url: "http://a15.localhost:8001", user: frappe}
+login: {user: Administrator, password_env: FBUX_PASSWORD}   # the password is read from this environment variable
+
+# --- People and categories --------------------------------------------------
+personas:
+  - {id: owner,    label: Owner}
+  - {id: operator, label: Operator}
+  - {id: admin,    label: Admin}
+role_persona:                   # Frappe role -> persona id; used to guess "primary user" and default landing
+  "Acme Manager": owner
+  "Acme User": operator
+  "System Manager": admin
+categories: [onboarding, day_to_day, cycle_close, insight, configuration, admin_tools]
+cycle_label: "Month-end"        # display name of cycle_close; delete cycle_close from categories if the app has no calendar
+
+# --- Capture ----------------------------------------------------------------
+capture:
+  viewport: [1440, 900]
+  settle_ms: 1500               # wait after network idle before a screenshot
+  retries: 3
+  states: auto                  # auto = derive states from the doctype kind; or list: [empty, filled, error, readonly]
+  themes: [light, dark]
+  rtl_lang: ar                  # language code for the right-to-left pass; null to skip
+  max_lanes_per_bench: 3        # more than 3 browsers on one dev bench causes timeouts
+
+# --- Parallelism and models -------------------------------------------------
+concurrency:
+  per_workflow: auto            # auto = min(16, cpus - 2), at least 1
+  max_workflows: auto           # auto = floor(RAM_GB / 2 / per_workflow)
+  max_waiters_ratio: 0.33       # share of slots that may hold units that only wait for markers
+  wait_cap_min: 150             # minutes a unit waits for its dependencies before it continues with what exists
+models:
+  default: default
+  opus_units: [synthesis, lead, review, replan, architect]   # roles that need a stronger model
+  opus_effort: medium
+
+# --- Extra surfaces ---------------------------------------------------------
+surfaces_extra: []              # custom pages, www routes, manual additions: [{id: portal_home, kind: www, route: /rent}]

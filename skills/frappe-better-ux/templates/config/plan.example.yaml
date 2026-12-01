@@ -1,0 +1,46 @@
+# units.yaml - example unit plan produced by `swarmkit.py plan` (edit it, then run `swarmkit.py validate`).
+# One unit = one deliverable, under about 30 minutes, one lane of files. Dependencies are marker files
+# <root>/status/done/<id>.done, never workflow phases. Fictional app: Acme Rent.
+root: ./fbux-work
+preamble: orchestration/preamble.md
+models: {default: default, opus_units: [synthesis, lead, review, replan, architect]}
+units:
+  - id: cap-masters                 # capture lane: no dependencies, starts at once
+    role: roles/capture_lane.md
+    vars: {lane: masters, version: v16}
+    deps: []
+    outputs: [notes/capture/masters.md]
+  - id: cap-review                  # stronger model: judges all lanes
+    role: roles/capture_review.md
+    model: opus
+    deps: [cap-masters]
+    outputs: [notes/capture/review.md]
+  - id: fnd-capabilities
+    role: roles/fnd_capabilities.md
+    deps: []
+    outputs: [notes/foundation/capabilities.md]
+  - id: fnd-navigation
+    role: roles/fnd_navigation.md
+    deps: [fnd-capabilities]
+    outputs: [notes/foundation/navigation.md]
+  - id: fnd-synthesis               # waits for all six foundation lanes
+    role: roles/fnd_synthesis.md
+    model: opus
+    deps: [fnd-capabilities, fnd-navigation]
+    outputs: [docs/00_FOUNDATION.md, contracts/foundation.json]
+  - id: day_to_day-journeys
+    role: roles/journeys.md
+    vars: {category: day_to_day, category_label: "Day-to-day"}
+    deps: [fnd-synthesis]
+    outputs: [notes/day_to_day/journeys.md]
+  - id: day_to_day-layout
+    role: roles/layout.md
+    vars: {category: day_to_day, category_label: "Day-to-day"}
+    deps: [day_to_day-journeys]
+    outputs: [notes/day_to_day/layout.md]
+  - id: day_to_day-lead
+    role: roles/lead.md
+    model: opus
+    vars: {category: day_to_day, category_label: "Day-to-day"}
+    deps: [day_to_day-layout]
+    outputs: [plans/day_to_day/PLAN.md, contracts/day_to_day.json]

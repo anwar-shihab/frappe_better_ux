@@ -1,0 +1,46 @@
+{
+  "checks": [
+    {
+      "audience": [
+        "Acme Manager"
+      ],
+      "detection": "No Acme Settings record for the company (T0 count)",
+      "dismissible": false,
+      "fix": {
+        "auto_fix": false,
+        "label": "Open settings",
+        "route": "/app/acme-settings"
+      },
+      "id": "no_settings",
+      "scope": "company",
+      "severity": "blocker",
+      "tier": "T0",
+      "title": "Landlord settings are missing",
+      "why": "Invoices cannot be created without them."
+    },
+    {
+      "audience": [
+        "Acme User"
+      ],
+      "detection": "Count of Lease with start_date empty and docstatus 0 (T0)",
+      "dismissible": true,
+      "escalate": {
+        "date_fact": "next_run_date",
+        "days_before": 7,
+        "to": "blocker"
+      },
+      "fix": {
+        "label": "Review leases",
+        "route": "/app/lease?start_date=%5B%22is%22%2C%22not%20set%22%5D"
+      },
+      "id": "lease_without_start_date",
+      "scope": "company",
+      "severity": "warn",
+      "snooze_days": 7,
+      "tier": "T0",
+      "title": "Leases without a start date",
+      "why": "Rent cannot be scheduled for them."
+    }
+  ],
+  "version": "1.0"
+}

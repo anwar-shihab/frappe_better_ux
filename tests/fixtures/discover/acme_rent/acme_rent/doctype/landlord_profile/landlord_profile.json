@@ -1,0 +1,38 @@
+{
+ "autoname": "field:company",
+ "doctype": "DocType",
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "unique": 1
+  },
+  {
+   "fieldname": "tax_ref",
+   "fieldtype": "Data",
+   "label": "Tax Ref"
+  },
+  {
+   "fieldname": "bank_note",
+   "fieldtype": "Small Text",
+   "label": "Bank Note"
+  },
+  {
+   "fieldname": "late_fee_percent",
+   "fieldtype": "Percent",
+   "label": "Late Fee Percent"
+  }
+ ],
+ "module": "Acme Rent",
+ "name": "Landlord Profile",
+ "permissions": [
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Acme Manager",
+   "write": 1
+  }
+ ]
+}

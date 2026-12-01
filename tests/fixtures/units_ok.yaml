@@ -1,0 +1,3 @@
+units:
+  - {id: a, kind: worker, deps: [], outputs: [notes/a.md]}
+  - {id: b, kind: worker, deps: [a], outputs: [notes/b.md]}

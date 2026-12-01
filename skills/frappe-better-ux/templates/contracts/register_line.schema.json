@@ -1,0 +1,48 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "properties": {
+    "error": {
+      "type": "string"
+    },
+    "lane": {
+      "type": "string"
+    },
+    "path": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "state": {
+      "enum": [
+        "real",
+        "proposed"
+      ]
+    },
+    "step": {
+      "type": "integer"
+    },
+    "swarm": {
+      "type": "string"
+    },
+    "title": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "ts": {
+      "type": "string"
+    },
+    "version": {
+      "enum": [
+        "v15",
+        "v16"
+      ]
+    }
+  },
+  "required": [
+    "path",
+    "title",
+    "state",
+    "version"
+  ],
+  "title": "Screenshot register line (one JSON object per line of status/screenshots.jsonl)",
+  "type": "object"
+}

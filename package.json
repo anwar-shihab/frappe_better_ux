@@ -1,0 +1,10 @@
+{
+  "name": "frappe-better-ux",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Tooling config only. Scripts use Playwright resolved from NODE_PATH.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/js/*.test.js"
+  }
+}

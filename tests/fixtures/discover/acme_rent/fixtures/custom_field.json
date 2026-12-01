@@ -1,0 +1,21 @@
+[
+ {
+  "doctype": "Custom Field",
+  "dt": "Customer",
+  "fieldname": "acme_tenant_ref",
+  "fieldtype": "Data",
+  "insert_after": "customer_name",
+  "label": "Tenant reference",
+  "module": "Acme Rent"
+ },
+ {
+  "doctype": "Custom Field",
+  "dt": "Sales Invoice",
+  "fieldname": "acme_lease",
+  "fieldtype": "Link",
+  "insert_after": "customer",
+  "label": "Lease",
+  "module": "Acme Rent",
+  "options": "Lease"
+ }
+]

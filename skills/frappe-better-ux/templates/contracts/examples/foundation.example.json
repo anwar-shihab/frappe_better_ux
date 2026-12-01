@@ -1,0 +1,83 @@
+{
+  "app": "acme_rent",
+  "build_tasks": [
+    {
+      "acceptance": "Gallery screenshot in light and dark",
+      "depends_on": [],
+      "effort_days": 1,
+      "files": [
+        "acme_rent/public/css/ux_tokens.css"
+      ],
+      "id": "F-01",
+      "risk": "low",
+      "title": "Design tokens and components CSS",
+      "v15_fallback": "Same file; v15 fallback variables"
+    }
+  ],
+  "components": [
+    {
+      "class": "acme-stat",
+      "id": "stat_tile",
+      "tones": [
+        "ok",
+        "warn",
+        "bad",
+        "info"
+      ]
+    }
+  ],
+  "health_ref": "contracts/health_catalogue.json",
+  "metrics_ref": "contracts/metrics_catalogue.json",
+  "naming": {
+    "css_prefix": "acme",
+    "doctype_prefix": "Acme",
+    "js_namespace": "acme.ux",
+    "report_prefix": "Acme",
+    "throwaway_prefix": "ZZ acme Tmp"
+  },
+  "nav_tree": [
+    {
+      "default_state": "open",
+      "icon": "house",
+      "id": "home",
+      "label": "Home",
+      "opens": "Workspace: Acme Rent",
+      "roles": [
+        "Acme User"
+      ]
+    },
+    {
+      "default_state": "open",
+      "icon": "file-text",
+      "id": "leases",
+      "label": "Leases",
+      "opens": "Workspace: Acme Leases",
+      "roles": [
+        "Acme User"
+      ]
+    },
+    {
+      "default_state": "closed",
+      "icon": "settings",
+      "id": "settings",
+      "label": "Settings",
+      "opens": "Workspace: Acme Settings",
+      "roles": [
+        "Acme Manager"
+      ]
+    }
+  ],
+  "prefix": "acme",
+  "target": {
+    "fallback": 15,
+    "version": 16
+  },
+  "tokens": [
+    {
+      "alias": "--acme-ink",
+      "fallback": "--text-color",
+      "role": "text strong",
+      "v16": "--ink-gray-9"
+    }
+  ]
+}

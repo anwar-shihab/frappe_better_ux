@@ -1,0 +1,116 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "properties": {
+    "conventions": {
+      "type": "object"
+    },
+    "metrics": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "audience": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "cache": {
+            "type": "string"
+          },
+          "definition": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "depends_on": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "empty_state": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "id": {
+            "pattern": "^M[0-9]{2,3}$",
+            "type": "string"
+          },
+          "name": {
+            "pattern": "^[a-z][a-z0-9_]*$",
+            "type": "string"
+          },
+          "on_page_load": {
+            "description": "true only for T0, T1 and T3",
+            "type": "boolean"
+          },
+          "owner_hub": {
+            "type": "string"
+          },
+          "permissions": {
+            "type": "string"
+          },
+          "refresh": {
+            "type": "string"
+          },
+          "snapshot_field": {
+            "type": "string"
+          },
+          "source": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "tier": {
+            "enum": [
+              "T0",
+              "T1",
+              "T2",
+              "T3"
+            ]
+          },
+          "v15_equivalent": {
+            "type": "string"
+          },
+          "widget": {
+            "enum": [
+              "number_card_doctype",
+              "number_card_report",
+              "number_card_custom",
+              "chart_count",
+              "chart_sum",
+              "chart_group_by",
+              "chart_custom",
+              "chart_report",
+              "html_tile",
+              "html_block"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "audience",
+          "definition",
+          "source",
+          "tier",
+          "cache",
+          "widget",
+          "permissions",
+          "v15_equivalent",
+          "empty_state"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "version": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "version",
+    "metrics"
+  ],
+  "title": "Metrics catalogue",
+  "type": "object"
+}

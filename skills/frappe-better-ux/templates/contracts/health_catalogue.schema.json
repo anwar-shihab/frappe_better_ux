@@ -1,0 +1,128 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "properties": {
+    "checks": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "audience": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "detection": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "dismissible": {
+            "type": "boolean"
+          },
+          "escalate": {
+            "properties": {
+              "date_fact": {
+                "type": "string"
+              },
+              "days_before": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "to": {
+                "enum": [
+                  "blocker",
+                  "warn"
+                ]
+              }
+            },
+            "required": [
+              "days_before",
+              "to"
+            ],
+            "type": "object"
+          },
+          "fix": {
+            "properties": {
+              "auto_fix": {
+                "type": "boolean"
+              },
+              "label": {
+                "maxLength": 24,
+                "type": "string"
+              },
+              "route": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "label",
+              "route"
+            ],
+            "type": "object"
+          },
+          "id": {
+            "pattern": "^[a-z][a-z0-9_]*$",
+            "type": "string"
+          },
+          "scope": {
+            "enum": [
+              "company",
+              "site",
+              "user"
+            ]
+          },
+          "severity": {
+            "enum": [
+              "blocker",
+              "warn",
+              "info"
+            ]
+          },
+          "snooze_days": {
+            "maximum": 30,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "tier": {
+            "enum": [
+              "T0",
+              "T1",
+              "T2",
+              "T3"
+            ]
+          },
+          "title": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "why": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "why",
+          "severity",
+          "scope",
+          "detection",
+          "tier",
+          "fix",
+          "audience"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "version": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "version",
+    "checks"
+  ],
+  "title": "Health check catalogue",
+  "type": "object"
+}

@@ -1,0 +1,67 @@
+{
+  "app": "{{app}}",
+  "charts": [],
+  "content": "[{\"id\": \"{{prefix}}h101\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>{{category_label}}</b></span>\", \"col\": 12}}, {\"id\": \"{{prefix}}n101\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"{{module}} Open Items\", \"col\": 6}}, {\"id\": \"{{prefix}}s101\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"{{prefix}}d101\", \"type\": \"card\", \"data\": {\"card_name\": \"Work\", \"col\": 6}}, {\"id\": \"{{prefix}}d102\", \"type\": \"card\", \"data\": {\"card_name\": \"Reports\", \"col\": 6}}, {\"id\": \"{{prefix}}p101\", \"type\": \"paragraph\", \"data\": {\"text\": \"<a href=\\\"/app/{{module_slug}}-home\\\">Back to Home</a>\", \"col\": 12}}]",
+  "custom_blocks": [],
+  "docstatus": 0,
+  "doctype": "Workspace",
+  "for_user": "",
+  "hide_custom": 0,
+  "icon": "{{hub_icon}}",
+  "idx": 0,
+  "is_hidden": 0,
+  "label": "{{module}} {{category_label}}",
+  "links": [
+    {
+      "hidden": 0,
+      "label": "Work",
+      "link_count": 1,
+      "onboard": 0,
+      "type": "Card Break"
+    },
+    {
+      "hidden": 0,
+      "is_query_report": 0,
+      "label": "{{doctype}} list",
+      "link_count": 0,
+      "link_to": "{{doctype}}",
+      "link_type": "DocType",
+      "onboard": 1,
+      "type": "Link"
+    },
+    {
+      "hidden": 0,
+      "label": "Reports",
+      "link_count": 1,
+      "onboard": 0,
+      "type": "Card Break"
+    },
+    {
+      "hidden": 0,
+      "is_query_report": 1,
+      "label": "{{report}}",
+      "link_count": 0,
+      "link_to": "{{report}}",
+      "link_type": "Report",
+      "onboard": 0,
+      "type": "Link"
+    }
+  ],
+  "module": "{{module}}",
+  "name": "{{module}} {{category_label}}",
+  "number_cards": [
+    {
+      "label": "{{module}} Open Items",
+      "number_card_name": "{{module}} Open Items"
+    }
+  ],
+  "parent_page": "",
+  "public": 1,
+  "quick_lists": [],
+  "roles": [],
+  "sequence_id": 2.0,
+  "shortcuts": [],
+  "standard": 1,
+  "title": "{{module}} {{category_label}}",
+  "type": "Workspace"
+}

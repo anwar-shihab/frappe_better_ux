@@ -1,0 +1,14 @@
+{
+ "doctype": "Report",
+ "is_standard": "Yes",
+ "module": "Acme Rent",
+ "name": "Rent Roll",
+ "ref_doctype": "Lease",
+ "report_name": "Rent Roll",
+ "report_type": "Script Report",
+ "roles": [
+  {
+   "role": "Acme User"
+  }
+ ]
+}

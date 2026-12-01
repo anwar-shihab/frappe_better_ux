@@ -1,0 +1,52 @@
+{
+ "autoname": "naming_series:",
+ "doctype": "DocType",
+ "fields": [
+  {
+   "fieldname": "tenant",
+   "fieldtype": "Link",
+   "label": "Tenant",
+   "options": "Customer",
+   "reqd": 1
+  },
+  {
+   "fieldname": "start_date",
+   "fieldtype": "Date",
+   "label": "Start Date"
+  },
+  {
+   "fieldname": "end_date",
+   "fieldtype": "Date",
+   "label": "End Date"
+  },
+  {
+   "fieldname": "rent",
+   "fieldtype": "Currency",
+   "label": "Rent"
+  },
+  {
+   "fieldname": "schedule",
+   "fieldtype": "Table",
+   "label": "Schedule",
+   "options": "Rent Schedule"
+  }
+ ],
+ "is_submittable": 1,
+ "module": "Acme Rent",
+ "name": "Lease",
+ "permissions": [
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Acme Manager",
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Acme User",
+   "write": 1
+  }
+ ]
+}

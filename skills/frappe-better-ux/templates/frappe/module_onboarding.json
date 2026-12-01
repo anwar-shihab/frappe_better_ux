@@ -1,0 +1,28 @@
+{
+  "allow_roles": [
+    {
+      "role": "{{manager_role}}"
+    }
+  ],
+  "docstatus": 0,
+  "doctype": "Module Onboarding",
+  "idx": 0,
+  "is_complete": 0,
+  "module": "{{module}}",
+  "name": "{{module}} Setup",
+  "steps": [
+    {
+      "is_optional": 0,
+      "step": "{{module}} Create Settings"
+    },
+    {
+      "is_optional": 0,
+      "step": "{{module}} First Record"
+    },
+    {
+      "is_optional": 1,
+      "step": "{{module}} View Report"
+    }
+  ],
+  "title": "Set up {{module}}"
+}

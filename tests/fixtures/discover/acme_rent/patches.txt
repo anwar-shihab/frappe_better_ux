@@ -1,0 +1,5 @@
+[pre_model_sync]
+acme_rent.patches.v1.rename_old_field
+
+[post_model_sync]
+# comment

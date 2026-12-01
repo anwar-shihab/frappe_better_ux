@@ -1,0 +1,111 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      run_smoke:
+        description: "Run the Frappe bench smoke test (needs a self-hosted runner with a bench)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      # Pinned by full commit SHA. Verify a SHA against the release tag before changing it.
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b # v5.3.0
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@39370e3970a6d050c480ffad4ff0ed4d3fdee5af # v4.1.0
+        with:
+          node-version: "22"
+      - name: Install lint tools
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install ruff pyyaml
+          npm install --global markdownlint-cli2@0.15.0
+      - name: ruff
+        run: ruff check .
+      - name: markdownlint
+        run: markdownlint-cli2 "**/*.md" "#node_modules"
+      - name: node syntax check
+        run: |
+          find skills tests -name '*.js' -not -path '*/node_modules/*' -print0 | sort -z | xargs -0 -r -n1 node --check
+      - name: shellcheck
+        run: |
+          find . -name '*.sh' -not -path './.git/*' -print0 | xargs -0 -r shellcheck
+      - name: json and yaml parse
+        run: |
+          python - <<'PY'
+          import json, pathlib, sys, yaml
+          bad = 0
+          for p in sorted(pathlib.Path(".").rglob("*")):
+              if not p.is_file() or ".git" in p.parts or "node_modules" in p.parts:
+                  continue
+              if "templates" in p.parts and "frappe" in p.parts:
+                  continue  # placeholders; the Python tests fill them before parsing
+              try:
+                  if p.suffix == ".json":
+                      json.loads(p.read_text())
+                  elif p.suffix in (".yaml", ".yml"):
+                      yaml.safe_load(p.read_text())
+              except Exception as e:
+                  bad += 1
+                  print(f"{p}: {e}")
+          sys.exit(1 if bad else 0)
+          PY
+      - name: offline markdown link check
+        run: python tests/check_links.py
+      - name: privacy scan (emails, ids, IBANs, local paths, session ids)
+        run: python tests/pii_scan.py
+        env:
+          FBUX_PRIVACY_DENY: ${{ secrets.FBUX_PRIVACY_DENY }}
+      - name: skill self check
+        run: python scripts/self_check.py
+
+  pytest:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.13"]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b # v5.3.0
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: python -m pip install pytest pyyaml
+      - run: python -m pytest tests/py
+
+  node-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@39370e3970a6d050c480ffad4ff0ed4d3fdee5af # v4.1.0
+        with:
+          node-version: "22"
+      - run: node --test tests/js/*.test.js
+
+  smoke:
+    # Manual only. Needs a self-hosted runner that has a Frappe bench, a site, and Playwright on NODE_PATH.
+    if: github.event_name == 'workflow_dispatch' && inputs.run_smoke
+    runs-on: [self-hosted, frappe-bench]
+    env:
+      FBUX_BENCH: ${{ vars.FBUX_BENCH }}
+      FBUX_SITE: ${{ vars.FBUX_SITE }}
+      FBUX_URL: ${{ vars.FBUX_URL }}
+      FBUX_PASSWORD: ${{ secrets.FBUX_PASSWORD }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - run: bash tests/smoke/run_smoke.sh
