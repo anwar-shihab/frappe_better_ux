@@ -22,4 +22,4 @@ repeat offenders. To report a problem, open a private security advisory on the r
 maintainer through the contact method listed on their GitHub profile.
 
 This text is adapted in spirit from the Contributor Covenant (version 2.1,
-https://www.contributor-covenant.org/version/2/1/code_of_conduct/).
+<https://www.contributor-covenant.org/version/2/1/code_of_conduct/>).

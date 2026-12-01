@@ -1,0 +1,45 @@
+[
+ {
+  "evidence": [
+   "Lease.end_date",
+   "Rent Schedule.due_date"
+  ],
+  "id": "G-01",
+  "rule_id": "R14",
+  "scope": "app",
+  "summary": "Deadline-like date fields exist but the app declares no scheduler_events: nothing reminds users.",
+  "taxonomy": "no-reminders-or-jobs"
+ },
+ {
+  "evidence": [
+   "Customer form additions",
+   "Landlord Profile"
+  ],
+  "id": "G-02",
+  "rule_id": "X05",
+  "scope": "app",
+  "summary": "Onboarding screens exist but no Module Onboarding or Form Tour guides the user through them.",
+  "taxonomy": "onboarding-without-checklist"
+ },
+ {
+  "evidence": [
+   "Audit Note",
+   "Landlord Profile"
+  ],
+  "id": "G-03",
+  "rule_id": "R12",
+  "scope": "surface",
+  "summary": "These screens are not linked from any workspace, sidebar or dock.",
+  "taxonomy": "unreachable-surfaces"
+ },
+ {
+  "evidence": [
+   "Acme Rent"
+  ],
+  "id": "G-04",
+  "rule_id": "X02",
+  "scope": "workspace",
+  "summary": "Workspaces hold shortcuts only, no number cards, charts or custom blocks (no counts, due dates or health).",
+  "taxonomy": "workspace-not-a-hub"
+ }
+]

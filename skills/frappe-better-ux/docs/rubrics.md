@@ -47,6 +47,30 @@ Tie-breakers:
 | R13 | Custom Field with module of the app: group by target doctype | by R04 or R05 | high |
 | R14 | Empty `scheduler_events` while a deadline concept exists | emit a GAP row | n/a |
 
+### Extra rules X00 to X10 (surfaces the R-rules do not cover)
+
+`triage.py --list-rules` prints R and X rules as JSON. The X rules are the same data
+as the table below.
+
+| Rule | Signal | Proposed | Confidence |
+|---|---|---|---|
+| X00 | Fallback: an app doctype or a group of form buttons that no other rule matched | day_to_day | low (the LLM decides) |
+| X01 | `scheduler_events` entry (background job) | admin_tools | low |
+| X02 | Workspace: has number cards, charts or custom blocks, else a plain shortcut list | insight, else day_to_day | medium, low |
+| X03 | Custom HTML Block | insight | low |
+| X05 | Module Onboarding (high), Form Tour (medium) | onboarding | high, medium |
+| X06 | Workflow | day_to_day | medium |
+| X07 | Notification | day_to_day | low |
+| X08 | Print Format | day_to_day | medium |
+| X09 | Web Form | day_to_day | low |
+| X10 | Desk Page not matched by R09 | day_to_day | low |
+
+Buttons are an attribute of their form, not screens of their own. Ordinary form buttons
+become ONE row per doctype ("Buttons on <DocType>", labels in `notes`). Only buttons
+named like an admin action (R09) keep a row each. The `needs_llm_by_lane` count in
+the `triage.py` summary tells you how many rows each refinement agent gets: send one
+agent per lane, never one agent per row.
+
 Frequency hint: single doctype or one record per company means once;
 submittable means per document; period filter means monthly or quarterly;
 patch or CLI means on event. Map personas from role permissions: write plus

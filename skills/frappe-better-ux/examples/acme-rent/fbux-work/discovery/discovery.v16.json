@@ -1,0 +1,568 @@
+{
+ "apps": [
+  "acme_rent"
+ ],
+ "banner_calls": [
+  {
+   "api": "set_intro",
+   "app": "acme_rent",
+   "file": "public/js/sales_invoice.js",
+   "line": 5
+  }
+ ],
+ "client_scripts": [],
+ "commands": [],
+ "counts": {
+  "apps": 1,
+  "banner_calls": 1,
+  "client_scripts": 0,
+  "commands": 0,
+  "custom_fields": 2,
+  "custom_html_blocks": 0,
+  "dashboard_charts": 0,
+  "dashboards": 0,
+  "desktop_icons": 0,
+  "docks": 0,
+  "doctypes": 6,
+  "form_buttons": 2,
+  "form_scripts": 1,
+  "form_tours": 0,
+  "module_onboardings": 0,
+  "modules": 1,
+  "navigation_targets": 5,
+  "notifications": 0,
+  "number_cards": 1,
+  "pages": 0,
+  "patches": 1,
+  "print_formats": 0,
+  "property_setters": 0,
+  "reports": 2,
+  "roles": 3,
+  "server_scripts": 0,
+  "sidebars": 0,
+  "touched_doctypes": 2,
+  "web_forms": 0,
+  "whitelisted_methods": 3,
+  "workflows": 0,
+  "workspace_sidebars": 0,
+  "workspaces": 1,
+  "www": 0
+ },
+ "custom_fields": [
+  {
+   "dt": "Customer",
+   "fieldname": "acme_tenant_ref",
+   "fieldtype": "Data",
+   "insert_after": "customer_name",
+   "label": "Tenant reference",
+   "module": "Acme Rent",
+   "source": "fixture"
+  },
+  {
+   "dt": "Sales Invoice",
+   "fieldname": "acme_lease",
+   "fieldtype": "Link",
+   "insert_after": "customer",
+   "label": "Lease",
+   "module": "Acme Rent",
+   "options": "Lease",
+   "source": "fixture"
+  }
+ ],
+ "custom_html_blocks": [],
+ "dashboard_charts": [],
+ "dashboards": [],
+ "desktop_icons": [],
+ "docks": [],
+ "doctypes": [
+  {
+   "app": "acme_rent",
+   "field_count": 2,
+   "fields": [
+    {
+     "fieldname": "note",
+     "fieldtype": "Text",
+     "label": "Note"
+    },
+    {
+     "fieldname": "lease",
+     "fieldtype": "Link",
+     "label": "Lease",
+     "options": "Lease"
+    }
+   ],
+   "module": "Acme Rent",
+   "name": "Audit Note",
+   "permissions": [
+    {
+     "create": 1,
+     "read": 1,
+     "role": "System Manager",
+     "write": 1
+    }
+   ]
+  },
+  {
+   "app": "acme_rent",
+   "autoname": "field:company",
+   "field_count": 4,
+   "fields": [
+    {
+     "fieldname": "company",
+     "fieldtype": "Link",
+     "label": "Company",
+     "options": "Company",
+     "unique": 1
+    },
+    {
+     "fieldname": "tax_ref",
+     "fieldtype": "Data",
+     "label": "Tax Ref"
+    },
+    {
+     "fieldname": "bank_note",
+     "fieldtype": "Small Text",
+     "label": "Bank Note"
+    },
+    {
+     "fieldname": "late_fee_percent",
+     "fieldtype": "Percent",
+     "label": "Late Fee Percent"
+    }
+   ],
+   "module": "Acme Rent",
+   "name": "Landlord Profile",
+   "permissions": [
+    {
+     "create": 1,
+     "read": 1,
+     "role": "Acme Manager",
+     "write": 1
+    }
+   ]
+  },
+  {
+   "app": "acme_rent",
+   "field_count": 1,
+   "fields": [
+    {
+     "fieldname": "default_grace_days",
+     "fieldtype": "Int",
+     "label": "Default Grace Days"
+    }
+   ],
+   "issingle": 1,
+   "module": "Acme Rent",
+   "name": "Landlord Settings",
+   "permissions": [
+    {
+     "read": 1,
+     "role": "Acme Manager",
+     "write": 1
+    }
+   ]
+  },
+  {
+   "app": "acme_rent",
+   "autoname": "naming_series:",
+   "field_count": 5,
+   "fields": [
+    {
+     "fieldname": "tenant",
+     "fieldtype": "Link",
+     "label": "Tenant",
+     "options": "Customer",
+     "reqd": 1
+    },
+    {
+     "fieldname": "start_date",
+     "fieldtype": "Date",
+     "label": "Start Date"
+    },
+    {
+     "fieldname": "end_date",
+     "fieldtype": "Date",
+     "label": "End Date"
+    },
+    {
+     "fieldname": "rent",
+     "fieldtype": "Currency",
+     "label": "Rent"
+    },
+    {
+     "fieldname": "schedule",
+     "fieldtype": "Table",
+     "label": "Schedule",
+     "options": "Rent Schedule"
+    }
+   ],
+   "is_submittable": 1,
+   "module": "Acme Rent",
+   "name": "Lease",
+   "permissions": [
+    {
+     "create": 1,
+     "read": 1,
+     "role": "Acme Manager",
+     "submit": 1,
+     "write": 1
+    },
+    {
+     "create": 1,
+     "read": 1,
+     "role": "Acme User",
+     "write": 1
+    }
+   ]
+  },
+  {
+   "app": "acme_rent",
+   "autoname": "field:template_name",
+   "field_count": 2,
+   "fields": [
+    {
+     "fieldname": "template_name",
+     "fieldtype": "Data",
+     "label": "Template Name"
+    },
+    {
+     "fieldname": "term_months",
+     "fieldtype": "Int",
+     "label": "Term Months"
+    }
+   ],
+   "module": "Acme Rent",
+   "name": "Lease Template",
+   "permissions": [
+    {
+     "create": 1,
+     "read": 1,
+     "role": "Acme Manager",
+     "write": 1
+    }
+   ]
+  },
+  {
+   "app": "acme_rent",
+   "field_count": 2,
+   "fields": [
+    {
+     "fieldname": "due_date",
+     "fieldtype": "Date",
+     "label": "Due Date"
+    },
+    {
+     "fieldname": "amount",
+     "fieldtype": "Currency",
+     "label": "Amount"
+    }
+   ],
+   "istable": 1,
+   "module": "Acme Rent",
+   "name": "Rent Schedule",
+   "permissions": []
+  }
+ ],
+ "form_buttons": [
+  {
+   "app": "acme_rent",
+   "doctype": "Sales Invoice",
+   "file": "public/js/sales_invoice.js",
+   "label": "Link to lease",
+   "line": 3
+  },
+  {
+   "app": "acme_rent",
+   "doctype": "Sales Invoice",
+   "file": "public/js/sales_invoice.js",
+   "label": "Rebuild rent lines",
+   "line": 4
+  }
+ ],
+ "form_scripts": [
+  {
+   "app": "acme_rent",
+   "doctype": "Sales Invoice",
+   "file": "public/js/sales_invoice.js",
+   "line": 1
+  }
+ ],
+ "form_tours": [],
+ "frappe_version": null,
+ "hooks": {
+  "acme_rent": {
+   "after_install": "acme_rent.setup.install.after_install",
+   "app_name": "acme_rent",
+   "app_title": "Acme Rent",
+   "doc_events": {
+    "Sales Invoice": {
+     "on_submit": [
+      "acme_rent.api.post_rent",
+      "acme_rent.api.notify"
+     ],
+     "validate": "acme_rent.api.validate_invoice"
+    }
+   },
+   "doctype_js": {
+    "Sales Invoice": "public/js/sales_invoice.js"
+   },
+   "fixtures": [
+    {
+     "dt": "Custom Field",
+     "filters": [
+      [
+       "module",
+       "=",
+       "Acme Rent"
+      ]
+     ]
+    }
+   ],
+   "required_apps": [
+    "erpnext"
+   ]
+  }
+ },
+ "mode": "offline",
+ "module_onboardings": [],
+ "modules": [
+  "Acme Rent"
+ ],
+ "navigation_targets": [
+  {
+   "from": "workspace:Acme Rent",
+   "kind": "DocType",
+   "name": "Landlord Settings"
+  },
+  {
+   "from": "workspace:Acme Rent",
+   "kind": "DocType",
+   "name": "Lease"
+  },
+  {
+   "from": "workspace:Acme Rent",
+   "kind": "DocType",
+   "name": "Lease Template"
+  },
+  {
+   "from": "workspace:Acme Rent",
+   "kind": "Report",
+   "name": "Month-end Rent Run"
+  },
+  {
+   "from": "workspace:Acme Rent",
+   "kind": "Report",
+   "name": "Rent Roll"
+  }
+ ],
+ "notifications": [],
+ "number_cards": [
+  {
+   "app": "acme_rent",
+   "is_standard": 1,
+   "label": "Rent due this month",
+   "method": "acme_rent.api.get_rent_due",
+   "module": "Acme Rent",
+   "name": "Rent Due This Month",
+   "type": "Custom"
+  }
+ ],
+ "pages": [],
+ "patches": [
+  {
+   "app": "acme_rent",
+   "patch": "acme_rent.patches.v1.rename_old_field",
+   "section": "pre_model_sync"
+  }
+ ],
+ "print_formats": [],
+ "property_setters": [],
+ "reports": [
+  {
+   "app": "acme_rent",
+   "filters": [
+    "from_date",
+    "to_date",
+    "company"
+   ],
+   "is_standard": "Yes",
+   "module": "Acme Rent",
+   "name": "Month-end Rent Run",
+   "ref_doctype": "Lease",
+   "report_type": "Script Report",
+   "roles": [
+    "Acme Manager"
+   ]
+  },
+  {
+   "app": "acme_rent",
+   "filters": [
+    "company"
+   ],
+   "is_standard": "Yes",
+   "module": "Acme Rent",
+   "name": "Rent Roll",
+   "ref_doctype": "Lease",
+   "report_type": "Script Report",
+   "roles": [
+    "Acme User"
+   ]
+  }
+ ],
+ "roles": [
+  {
+   "name": "Acme Manager"
+  },
+  {
+   "name": "Acme User"
+  },
+  {
+   "name": "System Manager"
+  }
+ ],
+ "schema": "fbux.discovery/1",
+ "server_scripts": [],
+ "sidebars": [],
+ "touched_doctypes": [
+  {
+   "custom_field_count": 1,
+   "name": "Customer",
+   "via": [
+    "custom_field"
+   ]
+  },
+  {
+   "custom_field_count": 1,
+   "name": "Sales Invoice",
+   "via": [
+    "custom_field",
+    "hook:doc_events",
+    "hook:doctype_js"
+   ]
+  }
+ ],
+ "web_forms": [],
+ "whitelisted_methods": [
+  {
+   "app": "acme_rent",
+   "file": "api.py",
+   "line": 10,
+   "name": "fix_orphan_schedules",
+   "path": "acme_rent.api.fix_orphan_schedules"
+  },
+  {
+   "app": "acme_rent",
+   "file": "api.py",
+   "line": 5,
+   "name": "get_rent_due",
+   "path": "acme_rent.api.get_rent_due"
+  },
+  {
+   "allow_guest": 1,
+   "app": "acme_rent",
+   "file": "api.py",
+   "line": 15,
+   "name": "ping_public",
+   "path": "acme_rent.api.ping_public"
+  }
+ ],
+ "workflows": [],
+ "workspace_count": 1,
+ "workspace_sidebars": [],
+ "workspaces": [
+  {
+   "app": "acme_rent",
+   "charts": [],
+   "content_blocks": [
+    {
+     "col": 12,
+     "ref": "Daily",
+     "type": "header"
+    },
+    {
+     "col": 3,
+     "ref": "Lease",
+     "type": "shortcut"
+    },
+    {
+     "col": 3,
+     "ref": "Month-end Rent Run",
+     "type": "shortcut"
+    },
+    {
+     "col": 3,
+     "ref": "Rent Roll",
+     "type": "shortcut"
+    },
+    {
+     "col": 12,
+     "ref": "Setup",
+     "type": "header"
+    },
+    {
+     "col": 3,
+     "ref": "Landlord Settings",
+     "type": "shortcut"
+    },
+    {
+     "col": 3,
+     "ref": "Lease Template",
+     "type": "shortcut"
+    }
+   ],
+   "custom_blocks": [],
+   "label": "Acme Rent",
+   "links": [],
+   "module": "Acme Rent",
+   "name": "Acme Rent",
+   "number_cards": [],
+   "public": 1,
+   "quick_lists": [],
+   "roles": [],
+   "shortcuts": [
+    {
+     "doc_view": "List",
+     "label": "Lease",
+     "link_to": "Lease",
+     "type": "DocType"
+    },
+    {
+     "label": "Month-end Rent Run",
+     "link_to": "Month-end Rent Run",
+     "type": "Report"
+    },
+    {
+     "label": "Rent Roll",
+     "link_to": "Rent Roll",
+     "type": "Report"
+    },
+    {
+     "label": "Landlord Settings",
+     "link_to": "Landlord Settings",
+     "type": "DocType"
+    },
+    {
+     "doc_view": "List",
+     "label": "Lease Template",
+     "link_to": "Lease Template",
+     "type": "DocType"
+    }
+   ],
+   "summary": {
+    "block_types": {
+     "header": 2,
+     "shortcut": 5
+    },
+    "card_break_count": 0,
+    "chart_count": 0,
+    "custom_block_count": 0,
+    "has_insight": false,
+    "link_count": 0,
+    "number_card_count": 0,
+    "shortcut_count": 5
+   },
+   "title": "Acme Rent"
+  }
+ ],
+ "www": []
+}

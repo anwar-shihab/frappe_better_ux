@@ -38,16 +38,22 @@ data.
 
 ## Quick start (six commands)
 
-Run from the skill folder. Replace names with your own.
+Run from your own project folder (an empty folder, not the skill folder).
+`SK` is the skill folder. Replace names with your own.
 
 ```bash
-cp templates/config/fbux.example.yaml fbux.yaml            # 1. edit app, prefix, product, benches
+SK=/path/to/frappe-better-ux
+cp $SK/templates/config/fbux.example.yaml fbux.yaml         # 1. edit app, prefix, product, benches
 export FBUX_PASSWORD='your-dev-password'                    # 2. used by the browser login
-python3 scripts/fbux_config.py check --config fbux.yaml --write fbux.resolved.json   # 3. validate and write the resolved config
-python3 scripts/swarmkit.py init --config fbux.yaml        # 4. create the work folder and CONTEXT.md
-python3 scripts/discover.py live --resolved fbux.resolved.json --version v16   # 5. read the app
-python3 scripts/triage.py --discovery discovery/discovery.v16.json --out map/screen_map.csv   # 6. first screen map
+python3 $SK/scripts/fbux_config.py check --config fbux.yaml --write fbux.resolved.json   # 3. validate and write the resolved config
+python3 $SK/scripts/swarmkit.py init --config fbux.yaml     # 4. create the work folder and CONTEXT.md
+python3 $SK/scripts/discover.py live --resolved fbux.resolved.json --version v16   # 5. read the app
+python3 $SK/scripts/triage.py --resolved fbux.resolved.json # 6. first screen map
 ```
+
+Every script finds its files under `root` through `--resolved`, so always run
+from the folder that holds `fbux.resolved.json`. `bench: command not found`:
+set `benches.v16.bench_bin` or pass `--bench-bin`.
 
 Then ask your agent: "Use the frappe-better-ux skill and continue from phase 2."
 The agent follows `SKILL.md`.

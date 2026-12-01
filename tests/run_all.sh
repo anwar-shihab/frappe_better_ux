@@ -57,8 +57,8 @@ step "node tests"
 if command -v node >/dev/null 2>&1; then node --test tests/js/*.test.js || fail node-test; else echo "skipped: node not installed"; fi
 
 step "self check"
-if [ "${1:-}" = "--fast" ]; then python3 scripts/self_check.py --no-run || fail self_check
-else python3 scripts/self_check.py || fail self_check; fi
+if [ "${1:-}" = "--fast" ]; then python3 scripts/self_check.py --no-run --deep || fail self_check
+else python3 scripts/self_check.py --deep || fail self_check; fi
 
 step "markdown links (offline)"
 python3 tests/check_links.py || fail links

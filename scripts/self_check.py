@@ -7,7 +7,7 @@ Checks, per skill:
   references       every relative file path named in SKILL.md exists (links and backticked paths)
   help             every CLI script in scripts/ answers --help with exit 0 and some output
   placeholders     every {{name}} used in templates/ is a key of templates/placeholders.json (or documented as {{name}} in a doc file)
-Use --deep to also check references in the skill README.md and docs/*.md.
+Use --deep to also check references in the skill README.md, docs/*.md and the repository README.md and CONTRIBUTING.md.
 Use --no-run to skip executing scripts (static checks only).
 
 Prints one JSON summary line on stdout. Exit: 0 all passed, 1 a check failed, 2 usage error.
@@ -23,10 +23,10 @@ import sys
 from pathlib import Path
 
 MAX_SKILL_LINES = 450
-PATH_PREFIXES = ("scripts/", "docs/", "templates/", "references/", "examples/")
+PATH_PREFIXES = ("scripts/", "docs/", "templates/", "references/", "examples/", "skills/")
 MD_LINK = re.compile(r"\[[^\]]*\]\(([^)\s#]+)(?:#[^)\s]*)?(?:\s+\"[^\"]*\")?\)")
 BACKTICK = re.compile(r"`([^`\n]+)`")
-PATH_TOKEN = re.compile(r"(?<![\w./-])((?:scripts|docs|templates|references|examples)/[A-Za-z0-9_./-]+)")
+PATH_TOKEN = re.compile(r"(?<![\w./-])((?:skills|scripts|docs|templates|references|examples)/[A-Za-z0-9_./-]+)")
 PLACEHOLDER = re.compile(r"\{\{\s*([A-Za-z_][A-Za-z0-9_.]*)\s*\}\}")
 DOC_EXTRA = ("templates/README.md", "templates/PLACEHOLDERS.md")
 TEXT_EXT = {".md", ".json", ".yaml", ".yml", ".js", ".py", ".css", ".txt", ".html", ".csv", ".sh"}
@@ -73,6 +73,8 @@ def candidate_paths(text: str) -> set[str]:
 
 
 def skippable(token: str) -> bool:
+    if token.startswith("skills/") and token.endswith("/") and not any(c in token for c in "<>{}*$|~"):
+        return False  # a folder of this repository named in prose: it must exist
     return any(c in token for c in "<>{}*$|~") or "..." in token or token.endswith(("/", ".")) or token.startswith("/")
 
 
@@ -193,6 +195,7 @@ def check_skill(skill: Path, root: Path, run: bool, deep: bool) -> dict:
     if deep:
         # examples/ describe another app's repository, so their paths are not ours
         targets += [p for p in doc_files(skill) if p != md and not p.relative_to(skill).as_posix().startswith("examples/")]
+        targets += [root / n for n in ("README.md", "CONTRIBUTING.md") if (root / n).is_file()]
     errors += check_references(skill, root, targets)
     e, nn = check_help(skill, root, run)
     errors += e

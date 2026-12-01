@@ -600,3 +600,22 @@ class WaitForTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class AcmeExampleTest(unittest.TestCase):
+    """examples/acme-rent must equal what tests/make_example.sh generates (files only)."""
+
+    def test_example_is_current(self):
+        import subprocess
+        import tempfile
+
+        ex = ROOT / "skills" / "frappe-better-ux" / "examples" / "acme-rent"
+        self.assertTrue(ex.is_dir(), "examples/acme-rent is missing: run bash tests/make_example.sh")
+        with tempfile.TemporaryDirectory() as d:
+            r = subprocess.run(["bash", str(ROOT / "tests" / "make_example.sh"), d], capture_output=True, text=True, timeout=180)
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            made = {p.relative_to(d).as_posix(): p.read_bytes() for p in Path(d).rglob("*") if p.is_file()}
+            have = {p.relative_to(ex).as_posix(): p.read_bytes() for p in ex.rglob("*") if p.is_file()}
+            self.assertEqual(sorted(made), sorted(have))
+            for k in made:
+                self.assertEqual(made[k], have[k], k)

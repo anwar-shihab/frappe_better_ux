@@ -1,0 +1,21 @@
+# Fictional example config used by tests. Acme Rent is not a real product.
+app: acme_rent
+modules: [Acme Rent]
+prefix: acme
+product: "Rent roll and invoicing for small landlords"
+reference_app: null
+root: ./fbux-work
+project_rules: [AGENTS.md]
+target: {version: 16, fallback: 15}
+benches:
+  v16: {path: /srv/bench16, site: a16.localhost, url: "http://a16.localhost:8000", user: frappe}
+  v15: {path: /srv/bench15, site: a15.localhost, url: "http://a15.localhost:8001", user: frappe}
+login: {user: Administrator, password_env: FBUX_PASSWORD}
+personas: [{id: owner, label: Owner}, {id: operator, label: Operator}, {id: admin, label: Admin}]
+role_persona: {"Acme Manager": owner, "Acme User": operator, "System Manager": admin}
+categories: [onboarding, day_to_day, cycle_close, insight, configuration, admin_tools]
+cycle_label: "Month-end"
+capture: {viewport: [1440, 900], settle_ms: 1500, retries: 3, states: auto, themes: [light, dark], rtl_lang: ar, max_lanes_per_bench: 3}
+concurrency: {per_workflow: auto, max_workflows: auto, max_waiters_ratio: 0.33, wait_cap_min: 150}
+models: {default: default, opus_units: [synthesis, lead, review, replan, architect], opus_effort: medium}
+surfaces_extra: []

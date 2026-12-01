@@ -251,7 +251,7 @@ def main(argv=None) -> int:
     tpl_path = Path(a.template_dir) / "screen_map.md"
     tpl = tpl_path.read_text(encoding="utf-8") if tpl_path.is_file() else FALLBACK_TEMPLATE
     smap = fill(tpl, {"app": app, "total_rows": len(rows), "category_count": len({r["category"] for r in rows}),
-                      "when_you_need": when_you_need(rows, labels, order), "category_sections": category_sections(rows, cats, labels),
+                      "when_you_need": when_you_need(rows, labels, order), "category_sections": category_sections(rows, cats, labels).rstrip("\n"),
                       "counts_table": counts_table(rows, cats, labels), "review_notes": "None yet."})
     gdoc = gaps_doc(app, rows, gaps, cats, labels, order)
     if not a.dry_run:

@@ -18,9 +18,14 @@ fbux.resolved.json
 .env
 .env.*
 
+# Worked examples ship their generated run folders and configs
+!**/examples/**/fbux-work/
+!**/examples/**/fbux.yaml
+!**/examples/**/fbux.resolved.json
+
 # Screenshots and captures from real runs
 *.png
-!examples/**/*.png
+!**/examples/**/*.png
 !tests/fixtures/**/*.png
 
 # Editors and OS

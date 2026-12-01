@@ -1,0 +1,55 @@
+# Worked example: fbux.yaml for the case-study app (a regional VAT compliance app).
+# All values are fictional or generic. Replace every path, URL and name for your own app.
+# Schema: skills/frappe-better-ux/docs/config.md
+app: uae_tax
+modules: ["UAE Tax"]
+prefix: uaetax                       # CSS .uaetax-*, JS uaetax.ui, throwaway "ZZ uaetax Tmp"
+product: "VAT profile, VAT return reports and back-test tooling for ERPNext companies in one country"
+reference_app: /srv/reference/india_compliance   # benchmark app source; null to skip the benchmark unit
+root: ./fbux-work                    # run workspace; never inside the app package
+project_rules: [AGENTS.md, docs/HOUSE_STYLE.md]   # read first; they win over this skill
+target: {version: 16, fallback: 15}
+benches:
+  v16:
+    path: /srv/benches/v16
+    site: app16.localhost
+    url: "http://app16.localhost:8000"
+    user: frappe
+    node: /opt/node24/bin/node
+  v15:
+    path: /srv/benches/v15
+    site: app15.localhost
+    url: "http://app15.localhost:8001"
+    user: frappe
+login: {user: Administrator, password_env: FBUX_PASSWORD}
+personas:
+  - {id: founder, label: Founder}
+  - {id: finance_head, label: Finance head}
+  - {id: accountant, label: Accountant}
+  - {id: admin, label: Admin or developer}
+role_persona:
+  "Tax Manager": finance_head
+  "Tax User": accountant
+  "Tax Auditor": accountant        # read-only role; treat as accountant view
+  "System Manager": admin
+categories: [onboarding, day_to_day, cycle_close, insight, configuration, admin_tools]
+cycle_label: "Period close and filing"   # the app files returns on a fixed calendar
+capture:
+  viewport: [1440, 900]
+  settle_ms: 1500
+  retries: 3
+  states: auto
+  themes: [light, dark]
+  rtl_lang: ar
+  max_lanes_per_bench: 3             # one dev server answered about 3 to 4 browsers before timeouts
+concurrency:
+  per_workflow: auto                 # min(16, cpus-2): 2 on the 4-CPU machine of the case study
+  max_workflows: auto                # floor(RAM_GB/2 / per_workflow)
+  max_waiters_ratio: 0.33
+  wait_cap_min: 150
+models:
+  default: default
+  opus_units: [synthesis, lead, review, replan, architect]
+  opus_effort: medium
+surfaces_extra:
+  - {id: onboarding_page, kind: page, route: "app/uae-tax-setup"}   # planned page: add only when it exists

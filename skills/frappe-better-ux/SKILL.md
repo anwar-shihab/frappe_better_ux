@@ -59,6 +59,21 @@ python3 scripts/fbux_config.py check --config fbux.yaml --write fbux.resolved.js
 Exit 0 prints the resolved config as sorted JSON. Exit 2 means a config
 error. Fix it before you continue.
 
+Working directory: run every command from the project folder, the folder that
+holds `fbux.yaml` and `fbux.resolved.json`. `root` in the config is made
+absolute from that folder (default `./fbux-work`). Scripts that take
+`--resolved fbux.resolved.json` find their inputs and outputs under `<root>`
+themselves. Where a command names a path, write it as `<root>/...`. The skill's
+own scripts are `<skill>/scripts/...`; the examples below shorten that to
+`scripts/...`.
+
+Intake with the owner (ask before you run anything, 5 questions, 10 minutes):
+who are the personas (roles that open the desk), what are the 3 to 6 buckets of
+work in their words, which screens are the daily ones, what would make the app
+feel "10x better" to them, and what must not change (core doctypes, names).
+Write the answers into `CONTEXT.md` (`project_rules`, `personas`). Do not guess
+them from code.
+
 If Playwright is missing, do metadata-only work and register manual
 screenshots (see `docs/adapting.md`). If there is no second bench, skip the
 fallback capture and the parity check.
@@ -116,8 +131,8 @@ Inputs: the running bench, or only the app repo (offline mode).
 
 ```bash
 python3 scripts/discover.py live --resolved fbux.resolved.json --version v16
-python3 scripts/discover.py offline --repo /path/to/app --app acme_rent --out discovery/offline.json
-python3 scripts/discover.py probe --bench /srv/bench16
+python3 scripts/discover.py offline --repo /path/to/app --app acme_rent --out <root>/discovery/offline.json
+python3 scripts/discover.py probe --resolved fbux.resolved.json
 python3 scripts/coverage.py discover --resolved fbux.resolved.json
 ```
 
@@ -141,12 +156,13 @@ Gate: `coverage.py discover` exit 0.
 Inputs: discovery JSON, the benches.
 
 ```bash
-python3 scripts/plan_states.py --discovery discovery/discovery.v16.json --map map/screen_map.csv --out inventory/plan.json
-node scripts/capture.js --resolved fbux.resolved.json --plan inventory/plan.json --version v16 --lane <lane>
-node scripts/verify_pages.js --resolved fbux.resolved.json --version v16 --plan inventory/plan.json
-node scripts/parity.js --a screens/real/<lane>/v15 --b screens/real/<lane>/v16
-python3 scripts/index_shots.py --register status/screenshots.jsonl --out screens/index.html
-node scripts/cleanup.js --resolved fbux.resolved.json --version v16 --created inventory/created.<lane>.jsonl
+python3 scripts/plan_states.py --resolved fbux.resolved.json
+node scripts/capture.js --resolved fbux.resolved.json --plan <root>/inventory/plan.json --version v16 --list-lanes
+node scripts/capture.js --resolved fbux.resolved.json --plan <root>/inventory/plan.json --version v16 --lane <lane>
+node scripts/verify_pages.js --resolved fbux.resolved.json --version v16 --plan <root>/inventory/plan.json
+node scripts/parity.js --a <root>/screens/real/<lane>/v15 --b <root>/screens/real/<lane>/v16
+python3 scripts/index_shots.py --register <root>/status/screenshots.jsonl --out <root>/screens/index.html
+node scripts/cleanup.js --resolved fbux.resolved.json --version v16 --created <root>/inventory/created.<lane>.jsonl
 ```
 
 `plan_states.py` lists one step per distinct state of every surface (see
@@ -158,15 +174,21 @@ LLM does: a review lane opens a sample of PNGs and the `rendered.<ver>.json`
 files. It flags blank, cut-off, login or wrong-state shots by number. A fix
 lane re-captures only those numbers (`--only 6,9`).
 
-Gate: `verify_pages.js` exit 0.
+Gate: `verify_pages.js` exit 0 on the app's own pages. Problems it reports on
+screens the app does not own (a stock report that needs a filter) are findings
+for the owner, not a failed gate.
+
+CHECKPOINT 1 (show the user): send the owner the index (`<root>/screens/index.html`)
+and the list of lanes. Ask: "Is anything missing, wrong state, or off limits?"
+Do not start phase 3 before a yes or a list of fixes.
 
 ### Phase 3. Triage
 
 Inputs: discovery JSON.
 
 ```bash
-python3 scripts/triage.py --discovery discovery/discovery.v16.json --out map/screen_map.csv
-python3 scripts/render_map.py --csv map/screen_map.csv --out-dir map/
+python3 scripts/triage.py --resolved fbux.resolved.json
+python3 scripts/render_map.py --resolved fbux.resolved.json
 python3 scripts/coverage.py map --resolved fbux.resolved.json
 ```
 
@@ -199,14 +221,18 @@ to "open questions", never into silent divergence.
 
 ```bash
 python3 scripts/swarmkit.py plan --config fbux.yaml
-python3 scripts/swarmkit.py validate
-python3 scripts/swarmkit.py gen
-python3 scripts/swarmkit.py launch
+python3 scripts/swarmkit.py validate --config fbux.yaml
+python3 scripts/swarmkit.py gen --config fbux.yaml
+python3 scripts/swarmkit.py launch --config fbux.yaml
 ```
 
 `plan` writes a default `units.yaml` (a DAG you may edit). `gen` renders one
 spec per unit. `launch` prints the bins to start (see `docs/orchestration.md`).
-Run units with `scripts/run_units.js`.
+Run units with `scripts/run_units.js` (Claude Code Workflow engine). With no
+workflow engine, start one headless agent per spec file in the order that
+`launch --plain` prints (units without waiting first). Every spec starts with
+STEP 0, so an agent that starts early waits for its marker files by itself.
+See `docs/orchestration.md`, section "No workflow engine".
 
 Gate: contracts validate against `templates/contracts/foundation.schema.json`.
 
@@ -228,6 +254,11 @@ Mock-up screenshots go to `screens/proposed/` and are registered with
 
 Gate: contract valid; build tasks complete.
 
+CHECKPOINT 2 (show the user): before phase 6, show the owner each category's
+mock-ups (labelled PROPOSED) and `PLAN.md` summary. Ask which to keep, cut or
+change. Record the answer as an ADR (`templates/docs/adr.md`). Late owner
+decisions go in as a NOTICE (`swarmkit.py notice`), never as a restart.
+
 ### Phase 6. Insight
 
 Same roles plus an analytics role. It waits for all category leads and
@@ -237,7 +268,7 @@ read, say so; do not invent screens to fill the category.
 ### Phase 7. Dependency map
 
 ```bash
-python3 scripts/swarmkit.py waves
+python3 scripts/swarmkit.py waves --config fbux.yaml
 ```
 
 Merges `build_tasks` from all contracts into topological waves. If two tasks
@@ -270,9 +301,10 @@ contract.
 ### Phase 10. Verify
 
 ```bash
-python3 scripts/plan_states.py --discovery discovery/discovery.v16.json --map map/screen_map.csv --out inventory/plan.after.json --after
-node scripts/capture.js --resolved fbux.resolved.json --plan inventory/plan.after.json --version v16 --lane after
-node scripts/verify_pages.js --resolved fbux.resolved.json --version v16 --plan inventory/plan.after.json
+python3 scripts/plan_states.py --resolved fbux.resolved.json --out <root>/inventory/plan.after.json --after
+node scripts/capture.js --resolved fbux.resolved.json --plan <root>/inventory/plan.after.json --version v16 --list-lanes
+node scripts/capture.js --resolved fbux.resolved.json --plan <root>/inventory/plan.after.json --version v16 --lane <lane>
+node scripts/verify_pages.js --resolved fbux.resolved.json --version v16 --plan <root>/inventory/plan.after.json
 ```
 
 Light, dark and RTL on v16. Light on v15.
@@ -280,7 +312,7 @@ Light, dark and RTL on v16. Light on v15.
 ### Phase 11. Handoff
 
 ```bash
-python3 scripts/index_shots.py --register status/screenshots.jsonl --out screens/index.html --compare before after
+python3 scripts/index_shots.py --register <root>/status/screenshots.jsonl --out <root>/screens/index.html --compare <root>/screens/real <root>/screens/after
 ```
 
 The LLM writes `HANDOFF.md` from `templates/docs/handoff.md`: what shipped,

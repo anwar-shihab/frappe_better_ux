@@ -72,7 +72,7 @@ jobs:
         env:
           FBUX_PRIVACY_DENY: ${{ secrets.FBUX_PRIVACY_DENY }}
       - name: skill self check
-        run: python scripts/self_check.py
+        run: python scripts/self_check.py --deep
 
   pytest:
     runs-on: ubuntu-latest

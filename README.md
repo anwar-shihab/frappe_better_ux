@@ -66,23 +66,32 @@ development site that holds fictional data.
 ## Quick start
 
 ```bash
-cd your_project/.claude/skills/frappe-better-ux
-cp templates/config/fbux.example.yaml fbux.yaml     # edit it
+# work in your own project folder; $SK is where the skill lives
+SK=your_project/.claude/skills/frappe-better-ux
+mkdir fbux-project && cd fbux-project
+cp $SK/templates/config/fbux.example.yaml fbux.yaml   # edit it
 export FBUX_PASSWORD='dev-password'
-python3 scripts/fbux_config.py check --config fbux.yaml --write fbux.resolved.json
-python3 scripts/swarmkit.py init --config fbux.yaml
-python3 scripts/discover.py live --resolved fbux.resolved.json --version v16
-python3 scripts/triage.py --discovery discovery/discovery.v16.json --out map/screen_map.csv
+python3 $SK/scripts/fbux_config.py check --config fbux.yaml --write fbux.resolved.json
+python3 $SK/scripts/swarmkit.py init --config fbux.yaml
+python3 $SK/scripts/discover.py live --resolved fbux.resolved.json --version v16
+python3 $SK/scripts/triage.py --resolved fbux.resolved.json
 ```
+
+Run every command from that project folder. The scripts find their inputs and
+outputs under `root` (default `./fbux-work`) through `--resolved`. If `bench`
+is not on the bench user's PATH, add `--bench-bin <folder>` to `discover.py live`
+or set `benches.v16.bench_bin`.
 
 Then tell your agent: "Use the frappe-better-ux skill. Continue from phase 2."
 
 ## Example run
 
 The folder `skills/frappe-better-ux/examples/acme-rent/` has a fictional rent
-app with its config, discovery file, generated screen map, unit plan, a
-contract and the build waves. Every generated file was made by the scripts, so
-you can regenerate it and compare. Read
+app with its config, discovery file, generated screen map, unit plan, two
+schema-example contracts and the build waves. Every generated file was made by
+the scripts (`bash tests/make_example.sh`), and a test fails when it drifts.
+`skills/frappe-better-ux/examples/smoke_test.md` is a run against a stock
+ERPNext app. Read
 `skills/frappe-better-ux/examples/uae-case-study.md` for the story of the real
 run: numbers, mistakes and fixes.
 

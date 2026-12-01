@@ -1,0 +1,54 @@
+{
+  "build_tasks": [
+    {
+      "acceptance": "Screenshot shows the queue card with the count; test_cards.py passes as a role-only user",
+      "depends_on": [
+        "F-01"
+      ],
+      "effort_days": 1.5,
+      "files": [
+        "acme_rent/acme_rent/workspace/acme_rent_home/acme_rent_home.json",
+        "acme_rent/api/cards.py"
+      ],
+      "id": "day_to_day-01",
+      "risk": "low",
+      "title": "Lease exceptions queue on Home",
+      "v15_fallback": "Number Card plus list link on the Home workspace"
+    },
+    {
+      "acceptance": "Form shows the banner with one fix button; no console error",
+      "depends_on": [
+        "day_to_day-01"
+      ],
+      "effort_days": 0.5,
+      "files": [
+        "acme_rent/public/js/lease_banner.js"
+      ],
+      "id": "day_to_day-02",
+      "risk": "low",
+      "title": "Banner on Lease form for missing start date",
+      "v15_fallback": "frm.set_intro with the top issue only"
+    }
+  ],
+  "components": [
+    "stat tile",
+    "check row",
+    "callout"
+  ],
+  "health_checks": [
+    "lease_without_start_date"
+  ],
+  "metrics_needed": [
+    "M01",
+    "M02"
+  ],
+  "needs": [
+    "F-01",
+    "F-03"
+  ],
+  "provides": [
+    "acme-lease-queue",
+    "acme.ux.leaseBanner"
+  ],
+  "swarm": "day_to_day"
+}

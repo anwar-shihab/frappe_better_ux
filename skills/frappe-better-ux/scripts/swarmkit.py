@@ -573,7 +573,7 @@ def cmd_init(args):
         v = ctx.base_vars()
         benches = (ctx.cfg or {}).get("benches", {})
         v["bench_table"] = "\n".join(
-            "| %s | %s | %s | %s | %s | %s |" % (k, b["path"], b["site"], b["url"], b.get("user", "frappe"), b.get("node", "node"))
+            "| %s | %s | %s | <%s> | %s | %s |" % (k, b["path"], b["site"], b["url"], b.get("user", "frappe"), b.get("node", "node"))
             for k, b in sorted(benches.items())) or "| (none configured) | | | | | |"
         for k in ("app", "product", "prefix", "target", "fallback", "reference_app", "project_rules", "personas"):
             v.setdefault(k, "(set in fbux.yaml)")

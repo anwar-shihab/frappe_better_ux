@@ -1,0 +1,20 @@
+id,category,also_used_in,name,kind,status,primary_user,frequency,where,purpose,why,rule_id,confidence,reachable_from_workspace,lane,notes
+FS-customer-form-additions,onboarding,configuration,Customer form additions,form section,built,,on-event,/app/customer; core form Customer,,,R04,med,,onboarding-forms,1 custom field: acme_tenant_ref; via custom_field
+DT-landlord-profile,onboarding,configuration,Landlord Profile,doctype,built,owner,once,/app/landlord-profile; DocType Landlord Profile,,,R02,med,n,onboarding-forms,"settings-like name, 4 fields, one per company"
+DT-lease,day_to_day,,Lease,doctype,built,owner,daily,/app/lease; DocType Lease,,,R05,high,y,day_to_day-forms,submittable; 5 fields; one of the first 3 workspace shortcuts (R12)
+CT-rent-schedule,day_to_day,,Rent Schedule,child table,built,,per-document,/app/rent-schedule; DocType Rent Schedule,,,R05,high,-,day_to_day-forms,child of Lease; submittable; 5 fields
+FS-sales-invoice-form-additions,day_to_day,,Sales Invoice form additions,form section,built,,per-document,/app/sales-invoice; core form Sales Invoice,,,R13,low,,day_to_day-forms,"1 custom field: acme_lease; via custom_field,hook:doc_events,hook:doctype_js"
+BT-buttons-on-sales-invoice,day_to_day,,Buttons on Sales Invoice,button,built,,per-document,/app/sales-invoice; buttons in public/js/sales_invoice.js:3,,,X00,low,,day_to_day-tools,1 buttons: Link to lease
+UF-sales-invoice-on-submit-checks,day_to_day,,Sales Invoice: on_submit checks,user flow,built,,never (automatic),hooks.py doc_events Sales Invoice.on_submit,,,R11,med,,day_to_day-tools,"2 handlers: post_rent, notify"
+UF-sales-invoice-validate-checks,day_to_day,,Sales Invoice: validate checks,user flow,built,,never (automatic),hooks.py doc_events Sales Invoice.validate,,,R11,med,,day_to_day-tools,1 handlers: validate_invoice
+WS-acme-rent,day_to_day,,Acme Rent,workspace,built,,daily,/app/acme-rent; Workspace Acme Rent,,,X02,low,y,day_to_day-workspace,"5 shortcuts, 0 links, 0 cards, 0 charts"
+RP-month-end-rent-run,cycle_close,,Month-end Rent Run,report,built,owner,monthly/quarterly,/app/query-report/Month-end%20Rent%20Run; Report Month-end Rent Run,,,R06,med,y,cycle_close-reports,"Script Report; 3 filters; period filters: from_date,to_date"
+NC-rent-due-this-month,insight,,Rent Due This Month,number card,built,,daily,Number Card Rent Due This Month,,,R08,high,,insight-insight,type Custom
+RP-rent-roll,insight,,Rent Roll,report,built,operator,daily,/app/query-report/Rent%20Roll; Report Rent Roll,,,R07,low,y,insight-reports,Script Report; 1 filters; no period filter
+DT-landlord-settings,configuration,,Landlord Settings,doctype,built,owner,yearly,/app/landlord-settings; DocType Landlord Settings,,,R01,high,y,configuration-forms,single doctype; 1 fields; also listed under a Settings/Setup workspace group
+DT-lease-template,configuration,,Lease Template,doctype,built,owner,yearly,/app/lease-template; DocType Lease Template,,,R03,high,y,configuration-forms,"code list, 2 fields; also listed under a Settings/Setup workspace group"
+DT-audit-note,admin_tools,configuration,Audit Note,doctype,built,admin,on-event,/app/audit-note; DocType Audit Note,,,R10,low,n,admin_tools-forms,only System Manager has permission; 2 fields
+WM-acme-rent-api-fix-orphan-schedules,admin_tools,,acme_rent.api.fix_orphan_schedules,whitelisted method,built,,on-event,api.py:10,,,R09,high,,admin_tools-tools,
+IM-acme-rent-after-install,admin_tools,,acme_rent: after_install,install/migrate step,built,,on-event,hooks.py after_install,,,R09,high,,admin_tools-tools,
+IM-patches-1,admin_tools,,Patches (1),install/migrate step,built,,on-event,patches.txt,,,R09,high,,admin_tools-tools,
+BT-rebuild-rent-lines-on-sales-invoice,admin_tools,,Rebuild rent lines (on Sales Invoice),button,built,,on-event,/app/sales-invoice; button in public/js/sales_invoice.js:4,,,R09,high,,admin_tools-tools,

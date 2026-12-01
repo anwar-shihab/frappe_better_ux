@@ -1,0 +1,43 @@
+{
+  "critical_path": [
+    "F-01",
+    "day_to_day-01",
+    "day_to_day-02"
+  ],
+  "waves": [
+    {
+      "files_owned_by_task": {
+        "F-01": [
+          "acme_rent/public/css/ux_tokens.css"
+        ]
+      },
+      "id": "W01",
+      "tasks": [
+        "F-01"
+      ]
+    },
+    {
+      "files_owned_by_task": {
+        "day_to_day-01": [
+          "acme_rent/acme_rent/workspace/acme_rent_home/acme_rent_home.json",
+          "acme_rent/api/cards.py"
+        ]
+      },
+      "id": "W02",
+      "tasks": [
+        "day_to_day-01"
+      ]
+    },
+    {
+      "files_owned_by_task": {
+        "day_to_day-02": [
+          "acme_rent/public/js/lease_banner.js"
+        ]
+      },
+      "id": "W03",
+      "tasks": [
+        "day_to_day-02"
+      ]
+    }
+  ]
+}

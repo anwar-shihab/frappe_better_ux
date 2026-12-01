@@ -1,0 +1,113 @@
+{
+  "app": "acme_rent",
+  "apps": [
+    "acme_rent"
+  ],
+  "benches": {
+    "v15": {
+      "path": "/srv/bench15",
+      "site": "a15.localhost",
+      "url": "http://a15.localhost:8001",
+      "user": "frappe"
+    },
+    "v16": {
+      "path": "/srv/bench16",
+      "site": "a16.localhost",
+      "url": "http://a16.localhost:8000",
+      "user": "frappe"
+    }
+  },
+  "capture": {
+    "max_lanes_per_bench": 3,
+    "retries": 3,
+    "rtl_lang": "ar",
+    "settle_ms": 1500,
+    "states": "auto",
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "viewport": [
+      1440,
+      900
+    ]
+  },
+  "categories": [
+    "onboarding",
+    "day_to_day",
+    "cycle_close",
+    "insight",
+    "configuration",
+    "admin_tools"
+  ],
+  "category_labels": {
+    "admin_tools": "Admin tools",
+    "configuration": "Configuration",
+    "cycle_close": "Month-end",
+    "day_to_day": "Day-to-day",
+    "insight": "Insight",
+    "onboarding": "Onboarding"
+  },
+  "concurrency": {
+    "max_waiters_ratio": 0.33,
+    "max_workflows": 4,
+    "per_workflow": 2,
+    "wait_cap_min": 150
+  },
+  "custom_categories": [],
+  "cycle_label": "Month-end",
+  "login": {
+    "password_env": "FBUX_PASSWORD",
+    "user": "Administrator"
+  },
+  "machine": {
+    "cpus": 4,
+    "ram_gb": 16.0
+  },
+  "models": {
+    "default": "default",
+    "opus_effort": "medium",
+    "opus_units": [
+      "synthesis",
+      "lead",
+      "review",
+      "replan",
+      "architect"
+    ]
+  },
+  "modules": [
+    "Acme Rent"
+  ],
+  "personas": [
+    {
+      "id": "owner",
+      "label": "Owner"
+    },
+    {
+      "id": "operator",
+      "label": "Operator"
+    },
+    {
+      "id": "admin",
+      "label": "Admin"
+    }
+  ],
+  "prefix": "acme",
+  "product": "Rent roll and invoicing for small landlords",
+  "project_rules": [
+    "AGENTS.md"
+  ],
+  "reference_app": null,
+  "role_persona": {
+    "Acme Manager": "owner",
+    "Acme User": "operator",
+    "System Manager": "admin"
+  },
+  "root": "<example>/fbux-work",
+  "surfaces_extra": [],
+  "target": {
+    "fallback": 15,
+    "version": 16
+  },
+  "warnings": []
+}

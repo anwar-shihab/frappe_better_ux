@@ -37,13 +37,13 @@ The cap exists so a missing marker cannot hang the run for ever.
 
 ```bash
 python3 scripts/swarmkit.py plan --config fbux.yaml       # writes units.yaml
-python3 scripts/swarmkit.py validate                      # exit 1 on any error
-python3 scripts/swarmkit.py gen                           # writes specs/
-python3 scripts/swarmkit.py launch                        # prints bins as JSON
-python3 scripts/swarmkit.py status                        # done, waiting, stuck
-python3 scripts/swarmkit.py pending                       # units without a marker
-python3 scripts/swarmkit.py notice "Use the new rule X"   # broadcast
-python3 scripts/swarmkit.py waves                         # build waves
+python3 scripts/swarmkit.py validate --config fbux.yaml   # exit 1 on any error
+python3 scripts/swarmkit.py gen --config fbux.yaml        # writes specs/
+python3 scripts/swarmkit.py launch --config fbux.yaml     # prints bins as JSON (--plain: one id per line)
+python3 scripts/swarmkit.py status --config fbux.yaml     # done, waiting, stuck
+python3 scripts/swarmkit.py pending --config fbux.yaml    # units without a marker
+python3 scripts/swarmkit.py notice "Use the new rule X" --config fbux.yaml   # broadcast
+python3 scripts/swarmkit.py waves --config fbux.yaml      # build waves (warns when no contract has build_tasks)
 ```
 
 `validate` checks: ids are unique; every dependency exists; no cycles (the
@@ -58,6 +58,22 @@ units. Each bin mixes ready and waiting units, ready first. Waiters are at most
 a slot. Run each bin with `scripts/run_units.js`, with args
 `{name, units, opus}`. The runner's prompt is "Read `<root>/specs/<id>.md` with
 the Read tool and execute it exactly as written".
+
+## No workflow engine
+
+`run_units.js` needs the Claude Code Workflow engine. Without it the plan still
+works, because order lives in marker files and not in the engine:
+
+1. `swarmkit.py gen` writes `<root>/specs/<id>.md`. `swarmkit.py launch --plain` prints the
+   unit ids, ready units first.
+2. Start one headless agent per unit with any harness, for example
+   `claude -p "Read <root>/specs/<id>.md with the Read tool and execute it exactly as written" --model <model>`
+   (use the stronger model for the units that `launch` marks `opus`). Cap the number of agents at once at
+   `per_workflow` x `max_workflows` from `swarmkit.py validate`.
+3. Every spec starts with STEP 0, so an agent started early polls for its dependency markers and does nothing else.
+   You may start all units at once; a waiting agent is cheap but holds a slot, so start the deep ones late.
+4. `swarmkit.py status` shows done, waiting and stuck units. A crashed agent is restarted with the same spec;
+   specs are idempotent and end by writing the marker.
 
 ## Shared state
 

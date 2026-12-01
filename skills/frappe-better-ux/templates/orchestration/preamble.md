@@ -5,6 +5,7 @@ FIRST read {{root}}/CONTEXT.md (the shared index; a NOTICE block at its top over
 Personas: {{personas}}. Reference app for benchmarking: {{reference_app}}.
 
 Rules for every unit:
+
 - Write only your own outputs: {{outputs}}. Never edit another unit's files, the app source or a bench, and never run git commit, git push or open a pull request. The orchestrator commits once per finished wave.
 - Be idempotent: if an output already exists, reuse it and redo only the gaps. Write the marker file last.
 - Use fictional data only (domain example.com, invented names). Never put real customer, tax or personal data in a note, mock-up, screenshot or log.
